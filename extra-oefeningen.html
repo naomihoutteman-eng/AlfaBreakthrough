@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extra oefeningen – Alfa Breakthrough 1.1 – Ligo Brugge-Oostende-Westhoek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:#10627F;
+  --blue:#10627F;
+  --teal:#22BDC1;
+  --mint:#DDF3F4;
+  --bg:#FFFFFF;
+  --card:#FFFFFF;
+  --tx:#0B3F52;
+  --line:#BFE6E8;
+  --cta:#C2461A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#8ED8E8;
+    --mint:#14303A;
+    --bg:#0E1F26;
+    --card:#14303A;
+    --tx:#E6F4F7;
+    --line:#24505E;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:400 16px/1.5 Mulish,"Trebuchet MS",Verdana,sans-serif;
+}
+header{
+  background:#FFFFFF;
+  border-bottom:3px solid var(--teal);
+  color:#10627F;
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 16px;
+  max-width:960px;
+  margin:0 auto;
+}
+.logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+.badge{
+  background:var(--mint);
+  color:#10627F;
+  font-weight:800;
+  font-size:15px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:2px solid var(--line);
+}
+main{
+  max-width:960px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+.top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 14px;
+  font-weight:800;
+  font-size:16px;
+  text-decoration:none;
+}
+.back-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.class-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  font-size:clamp(24px,4vw,32px);
+  font-weight:800;
+  color:var(--blue);
+}
+.class-title svg{
+  width:46px;
+  height:46px;
+}
+.banner{
+  background:#2F6164;
+  color:#FFFFFF;
+  border-radius:14px;
+  padding:16px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:20px;
+}
+.banner h2{
+  margin:0;
+  font-size:clamp(22px,3.8vw,32px);
+  font-weight:800;
+  color:#FFFFFF;
+}
+.ex-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+}
+.ex-card{
+  background:var(--mint);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:20px 14px;
+  text-align:center;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:800;
+  font-size:17px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:125px;
+  transition:border-color .12s ease, transform .12s ease;
+}
+.ex-card:hover{
+  border-color:var(--teal);
+  transform:translateY(-2px);
+}
+.ex-card.empty{
+  background:var(--card);
+  border-style:dashed;
+  opacity:.8;
+}
+.ex-icon{
+  font-size:32px;
+  line-height:1;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
+        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
+        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
+        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
+        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
+        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
+        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
+        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
+      </svg>
+    </a>
+    <span class="badge">Alfa Breakthrough 1.1</span>
+  </div>
+</header>
+
+<main>
+  <div class="top-row">
+    <a class="back-btn" href="index.html">⬅️ Klassen</a>
+    <h1 class="class-title">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+        <path d="M50 24 L56 41 L74 41 L59 52 L65 69 L50 58 L35 69 L41 52 L26 41 L44 41 Z" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="72" cy="70" r="11" fill="#22BDC1"/>
+        <path d="M72 64 V76 M66 70 H78" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span>Extra oefeningen</span>
+    </h1>
+  </div>
+
+  <div class="banner">
+    <h2>Extra oefeningen voor alle klassen</h2>
+    <span style="font-size:38px" aria-hidden="true">🌟</span>
+  </div>
+
+  <div class="ex-grid" id="extra-grid"></div>
+</main>
+
+<script>
+const EXTRA_EXERCISES = [
+  {
+    icon: "💻",
+    label: "Oefenen.nl – Taal",
+    url: "https://oefenen.nl/programma/soort/taal"
+  },
+  {
+    icon: "📺",
+    label: "NedBox – Oefeningen (Alfa)",
+    url: "https://www.nedbox.be/exercise/fa1fcbb8-e6e5-42ff-8ec0-67f8b6e08599?difficulty=alfa&skill=looking"
+  }
+];
+
+const grid = document.getElementById("extra-grid");
+if(EXTRA_EXERCISES.length === 0){
+  grid.innerHTML = `
+    <div class="ex-card empty">
+      <span class="ex-icon" aria-hidden="true">🧩</span>
+      <span>Hier komen de extra oefeningen voor alle klassen</span>
+    </div>
+  `;
+} else {
+  grid.innerHTML = EXTRA_EXERCISES.map(ex => `
+    <a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">
+      <span class="ex-icon" aria-hidden="true">${ex.icon}</span>
+      <span>${ex.label}</span>
+    </a>
+  `).join("");
+}
+</script>
+
+</body>
+</html>
+```[cite: 25]
+
+*(Tip: vergeet ook niet om je homepagina op te slaan als **`index.html`** met de nieuwste versie `index_2.html`[cite: 24], zodat de nieuwe tegel onderaan zichtbaar is.)*

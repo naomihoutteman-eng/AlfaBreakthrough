@@ -134,6 +134,42 @@ h1{
   width:100%;
   height:100%;
 }
+
+/* Overkoepelende tegel onder de klassen */
+.extra-wrap{
+  margin-top:18px;
+}
+.tile-extra{
+  background:var(--mint);
+  border:2px solid var(--teal);
+  border-radius:16px;
+  padding:18px 20px;
+  color:var(--blue);
+  font:inherit;
+  font-weight:800;
+  font-size:23px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  transition:transform .12s ease, border-color .12s ease, background-color .12s ease, box-shadow .12s ease;
+}
+.tile-extra:hover{
+  border-color:var(--blue);
+  background:#CBECEE;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(16,98,127,.14);
+}
+.tile-extra:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:2px;
+}
+.tile-extra .icon-wrap{
+  width:56px;
+  height:56px;
+  flex-shrink:0;
+}
 </style>
 </head>
 <body>
@@ -276,6 +312,21 @@ h1{
         </svg>
       </div>
       <span>SZ2</span>
+    </a>
+  </div>
+
+  <!-- Overkoepelende tegel voor alle klassen -->
+  <div class="extra-wrap">
+    <a class="tile-extra" href="extra-oefeningen.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M50 24 L56 41 L74 41 L59 52 L65 69 L50 58 L35 69 L41 52 L26 41 L44 41 Z" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linejoin="round"/>
+          <circle cx="72" cy="70" r="11" fill="#22BDC1"/>
+          <path d="M72 64 V76 M66 70 H78" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>Extra oefeningen</span>
     </a>
   </div>
 </main>
