@@ -42,7 +42,7 @@ body{
   font:400 17px/1.55 Mulish,"Trebuchet MS",Verdana,sans-serif;
 }
 
-/* Header met officieel Ligo-logo op lichte achtergrond */
+/* Header met officieel Ligo-logo op witte achtergrond */
 header{
   background:#FFFFFF;
   border-bottom:3px solid var(--teal);
@@ -62,6 +62,12 @@ header{
   display:inline-flex;
   align-items:center;
   text-decoration:none;
+}
+.ligo-logo{
+  height:68px;
+  width:auto;
+  display:block;
+  object-fit:contain;
 }
 .badge{
   background:var(--mint);
@@ -96,6 +102,7 @@ h1{
   gap:14px;
 }
 .tile{
+  position:relative;
   background:var(--card);
   border:2px solid var(--line);
   border-radius:16px;
@@ -114,15 +121,34 @@ h1{
   gap:10px;
   transition:transform .12s ease, border-color .12s ease, background-color .12s ease;
 }
-.tile:hover{
+a.tile:hover{
   border-color:var(--teal);
   background:var(--mint);
   transform:translateY(-2px);
 }
-.tile:focus-visible{
+a.tile:focus-visible{
   outline:3px solid var(--teal);
   outline-offset:2px;
 }
+
+/* Niet-aanklikbare klastegels ('Binnenkort') */
+.tile.soon{
+  border-style:dashed;
+  opacity:0.65;
+  cursor:not-allowed;
+  user-select:none;
+}
+.soon-pill{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.3px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--mint);
+  color:var(--blue);
+  border:1.5px solid var(--line);
+}
+
 .icon-wrap{
   width:68px;
   height:68px;
@@ -177,17 +203,10 @@ h1{
 <header>
   <div class="bar">
     <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
-      <!-- Ligo Logo Brugge-Oostende-Westhoek -->
-      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
-        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
-        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
-        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
-        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
-        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
-        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
-        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
-        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
-      </svg>
+      <img class="ligo-logo"
+           src="logo-ligo.png"
+           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo%20Ligo.PNG';}else if(this.dataset.f==1){this.dataset.f=2;this.src='logo-ligo.jpg';}"
+           alt="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
     </a>
     <span class="badge">Alfa Breakthrough 1.1</span>
   </div>
@@ -197,8 +216,8 @@ h1{
   <h1>🏫 Kies je klas</h1>
 
   <div class="grid">
-    <!-- M1 t.e.m. M4: Spreken icoon -->
-    <a class="tile" href="m1.html">
+    <!-- M1 t.e.m. M4: Binnenkort -->
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -209,9 +228,10 @@ h1{
         </svg>
       </div>
       <span>M1</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
 
-    <a class="tile" href="m2.html">
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -222,9 +242,10 @@ h1{
         </svg>
       </div>
       <span>M2</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
 
-    <a class="tile" href="m3.html">
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -235,9 +256,10 @@ h1{
         </svg>
       </div>
       <span>M3</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
 
-    <a class="tile" href="m4.html">
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -248,10 +270,11 @@ h1{
         </svg>
       </div>
       <span>M4</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
 
-    <!-- TLS1 en TLS2: Lezen icoon (TLS2 linkt naar tls2.html) -->
-    <a class="tile" href="tls1.html">
+    <!-- TLS1: Binnenkort -->
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -266,8 +289,10 @@ h1{
         </svg>
       </div>
       <span>TLS1</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
 
+    <!-- TLS2: Actief -->
     <a class="tile" href="tls2.html">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
@@ -285,7 +310,7 @@ h1{
       <span>TLS2</span>
     </a>
 
-    <!-- SZ1 en SZ2: Schrijven icoon in dezelfde stijl -->
+    <!-- SZ1: Actief -->
     <a class="tile" href="sz1.html">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
@@ -300,7 +325,8 @@ h1{
       <span>SZ1</span>
     </a>
 
-    <a class="tile" href="sz2.html">
+    <!-- SZ2: Binnenkort -->
+    <div class="tile soon" aria-disabled="true">
       <div class="icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
@@ -312,7 +338,8 @@ h1{
         </svg>
       </div>
       <span>SZ2</span>
-    </a>
+      <span class="soon-pill">Binnenkort</span>
+    </div>
   </div>
 
   <!-- Overkoepelende tegel voor alle klassen -->

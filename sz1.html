@@ -63,6 +63,12 @@ header{
   align-items:center;
   text-decoration:none;
 }
+.ligo-logo{
+  height:68px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
 .badge{
   background:var(--mint);
   color:#10627F;
@@ -326,16 +332,10 @@ main{
 <header>
   <div class="bar">
     <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
-      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
-        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
-        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
-        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
-        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
-        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
-        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
-        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
-        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
-      </svg>
+      <img class="ligo-logo"
+           src="logo-ligo.png"
+           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo%20Ligo.PNG';}else if(this.dataset.f==1){this.dataset.f=2;this.src='logo-ligo.jpg';}"
+           alt="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
     </a>
     <span class="badge">Alfa Breakthrough 1.1</span>
   </div>
