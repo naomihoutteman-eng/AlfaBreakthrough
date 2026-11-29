@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TLS2 – Alfa Breakthrough 1.1 – Ligo Brugge-Oostende-Westhoek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:#10627F;
+  --blue:#10627F;
+  --teal:#22BDC1;
+  --mint:#DDF3F4;
+  --bg:#FFFFFF;
+  --card:#FFFFFF;
+  --tx:#0B3F52;
+  --line:#BFE6E8;
+  --cta:#C2461A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#8ED8E8;
+    --mint:#14303A;
+    --bg:#0E1F26;
+    --card:#14303A;
+    --tx:#E6F4F7;
+    --line:#24505E;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:400 16px/1.5 Mulish,"Trebuchet MS",Verdana,sans-serif;
+}
+
+/* Compactere Header */
+header{
+  background:#FFFFFF;
+  border-bottom:3px solid var(--teal);
+  color:#10627F;
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 16px;
+  max-width:960px;
+  margin:0 auto;
+}
+.logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+.badge{
+  background:var(--mint);
+  color:#10627F;
+  font-weight:800;
+  font-size:15px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:2px solid var(--line);
+}
+
+main{
+  max-width:960px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+
+/* Navigatiebalk bovenaan */
+.top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 14px;
+  font-weight:800;
+  font-size:16px;
+  text-decoration:none;
+}
+.back-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.class-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  font-size:clamp(24px,4vw,32px);
+  font-weight:800;
+  color:var(--blue);
+}
+.class-title svg{
+  width:46px;
+  height:46px;
+}
+
+/* Compactere 5 Kernwoord-tegels */
+.word-grid{
+  display:grid;
+  grid-template-columns:repeat(5, minmax(110px, 1fr));
+  gap:10px;
+  margin-bottom:22px;
+}
+@media (max-width:650px){
+  .word-grid{
+    grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+.word-tile{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:12px 8px;
+  text-align:center;
+  color:var(--blue);
+  font:inherit;
+  font-weight:800;
+  font-size:20px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:transform .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.word-tile:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+  transform:translateY(-2px);
+}
+.word-tile.on{
+  border-color:var(--blue);
+  background:var(--mint);
+  box-shadow:0 3px 10px rgba(16,98,127,.15);
+}
+.word-tile:focus-visible, .ex-card:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:2px;
+}
+.illus{
+  width:76px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.illus svg{
+  width:100%;
+  height:100%;
+}
+
+/* Compactere woord-banner */
+.word-banner{
+  background:#2F6164;
+  color:#FFFFFF;
+  border-radius:14px;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:20px;
+}
+.word-banner h2{
+  margin:0;
+  font-size:clamp(28px,4.5vw,42px);
+  font-weight:800;
+  color:#FFFFFF;
+  letter-spacing:.5px;
+}
+.word-banner .banner-illus{
+  width:105px;
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.word-banner .banner-illus svg{
+  width:100%;
+  height:100%;
+}
+
+/* Secties onder het woord */
+.section-block{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:16px;
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 14px;
+  font-size:19px;
+  font-weight:800;
+  color:var(--blue);
+}
+.letter-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:36px;
+  height:36px;
+  padding:0 10px;
+  border-radius:10px;
+  background:var(--mint);
+  border:2px solid var(--teal);
+  color:#10627F;
+  font-size:20px;
+  font-weight:800;
+}
+
+/* Compactere Video + Oefeningen layout */
+.section-body{
+  display:grid;
+  grid-template-columns:minmax(260px, 380px) 1fr;
+  gap:16px;
+  align-items:start;
+}
+@media (max-width:740px){
+  .section-body{
+    grid-template-columns:1fr;
+  }
+}
+.vid-stack{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.vid-card{
+  border:2px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.vid-box{
+  aspect-ratio:16/9;
+  background:#18363B;
+  color:#FFFFFF;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  text-align:center;
+}
+.vid-box iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+.play-pill{
+  width:52px;
+  height:36px;
+  border-radius:10px;
+  background:#FF0000;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+.vid-label{
+  padding:8px 12px;
+  font-weight:800;
+  font-size:15px;
+  color:var(--blue);
+  background:var(--mint);
+}
+
+/* Compactere Oefenkaarten */
+.ex-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:10px;
+}
+.ex-card{
+  background:var(--mint);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:14px 12px;
+  text-align:center;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:800;
+  font-size:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:105px;
+  transition:border-color .12s ease, transform .12s ease;
+}
+.ex-card:hover{
+  border-color:var(--teal);
+  transform:translateY(-2px);
+}
+.ex-card.empty{
+  background:var(--bg);
+  border-style:dashed;
+  opacity:.75;
+  cursor:default;
+}
+.ex-card.empty:hover{
+  transform:none;
+  border-color:var(--line);
+}
+.ex-icon{
+  font-size:28px;
+  line-height:1;
+}
+.kahoot-badge{
+  background:#46178F;
+  color:#FFFFFF;
+  padding:6px 16px;
+  border-radius:999px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
+        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
+        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
+        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
+        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
+        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
+        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
+        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
+      </svg>
+    </a>
+    <span class="badge">Alfa Breakthrough 1.1</span>
+  </div>
+</header>
+
+<main>
+  <div class="top-row">
+    <a class="back-btn" href="index.html">⬅️ Klassen</a>
+    <h1 class="class-title">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+        <path d="M50 35 C43 31 33 30 26 32 V65 C33 63 43 64 50 69 C57 64 67 63 74 65 V32 C67 30 57 31 50 35 Z" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linejoin="round"/>
+        <line x1="50" y1="35" x2="50" y2="69" stroke="#10627F" stroke-width="4"/>
+        <line x1="33" y1="42" x2="43" y2="43" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="33" y1="49" x2="43" y2="50" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="33" y1="56" x2="43" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="57" y1="43" x2="67" y2="42" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="57" y1="50" x2="67" y2="49" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="57" y1="57" x2="67" y2="56" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span>TLS2</span>
+    </h1>
+  </div>
+
+  <!-- Keuze uit de 5 kernwoorden -->
+  <div class="word-grid" id="word-tabs" role="tablist" aria-label="Kies een woord"></div>
+
+  <!-- Inhoud van het gekozen woord -->
+  <div id="word-content"></div>
+</main>
+
+<script>
+const SVGS = {
+  gom: `<svg viewBox="0 0 140 90" aria-hidden="true">
+    <g transform="rotate(-18 70 45)">
+      <path d="M22 25 H72 V65 H22 C13 65 8 56 8 45 C8 34 13 25 22 25 Z" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M72 25 H116 C125 25 130 34 130 45 C130 56 125 65 116 65 H72 Z" fill="#BDE0F5" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M14 55 H124 C121 61 118 65 116 65 H22 C18 65 15 60 14 55 Z" fill="rgba(0,0,0,0.08)"/>
+    </g>
+  </svg>`,
+
+  doos: `<svg viewBox="0 0 120 100" aria-hidden="true">
+    <polygon points="34,26 60,18 86,26 60,35" fill="#9E6E2B" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="34,26 24,14 50,8 60,18" fill="#C48E3F" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="86,26 96,14 70,8 60,18" fill="#C48E3F" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="34,26 60,35 60,88 34,77" fill="#B57F32" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="86,26 60,35 60,88 86,77" fill="#9E6E2B" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="34,26 60,35 50,48 24,38" fill="#D49E4B" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="86,26 60,35 70,48 96,38" fill="#C48E3F" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+  </svg>`,
+
+  vier: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <text x="50" y="82" text-anchor="middle" font-family="Mulish,Arial,sans-serif" font-weight="800" font-size="88" fill="#111111">4</text>
+  </svg>`,
+
+  bus: `<svg viewBox="0 0 180 80" aria-hidden="true">
+    <path d="M12 18 H156 C163 18 168 23 168 30 V58 H12 Z" fill="#E32219" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="18" y="23" width="24" height="17" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <rect x="46" y="23" width="24" height="17" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <rect x="74" y="23" width="24" height="17" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <rect x="102" y="23" width="24" height="17" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <rect x="130" y="23" width="16" height="17" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <rect x="150" y="23" width="13" height="33" rx="2" fill="#A9DCF4" stroke="#111111" stroke-width="2.5"/>
+    <text x="17" y="53" font-family="Mulish,sans-serif" font-weight="800" font-size="13" fill="#111111">23</text>
+    <circle cx="46" cy="59" r="10" fill="#555555" stroke="#111111" stroke-width="3"/>
+    <circle cx="46" cy="59" r="4" fill="#CCCCCC"/>
+    <circle cx="132" cy="59" r="10" fill="#555555" stroke="#111111" stroke-width="3"/>
+    <circle cx="132" cy="59" r="4" fill="#CCCCCC"/>
+  </svg>`,
+
+  hijtrein: `<svg viewBox="0 0 180 80" aria-hidden="true">
+    <line x1="8" y1="64" x2="172" y2="64" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+    <rect x="14" y="28" width="72" height="28" rx="4" fill="#63B8E8" stroke="#111111" stroke-width="3"/>
+    <rect x="20" y="34" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="36" y="34" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="52" y="34" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="68" y="34" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <circle cx="28" cy="59" r="5" fill="#333333"/>
+    <circle cx="72" cy="59" r="5" fill="#333333"/>
+    <line x1="86" y1="48" x2="94" y2="48" stroke="#111111" stroke-width="4"/>
+    <path d="M94 28 H144 L164 42 V56 H94 Z" fill="#63B8E8" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="138,32 154,42 138,42" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="102" y="34" width="14" height="11" rx="1.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <circle cx="108" cy="59" r="5" fill="#333333"/>
+    <circle cx="148" cy="59" r="5" fill="#333333"/>
+  </svg>`
+};
+
+const TLS2_DATA = [
+  {
+    id: "gom",
+    label: "gom",
+    svg: SVGS.gom,
+    sections: [
+      {
+        badge: "o",
+        title: "Klank: o",
+        videos: [
+          { title: "o van gom", youtubeId: "s_0pWAUaQLQ" }
+        ],
+        exercises: [
+          { icon: "🎧", label: "hoor je 'o' of 'e'", url: "https://wordwall.net/resource/121172475" },
+          { icon: "🎧", label: "hoor je 'o', 'a' of 'e'", url: "https://wordwall.net/resource/110415768" },
+          { icon: "🎧", label: "hoor je 'o' ?", url: "https://wordwall.net/resource/121171307" }
+        ]
+      },
+      {
+        badge: "g",
+        title: "Letter: g",
+        videos: [
+          { title: "g van gom", youtubeId: "GmQoiTNT3Ms" }
+        ],
+        exercises: [
+          { icon: "👀", label: "zie je 'g' ?", url: "https://wordwall.net/resource/63989970" }
+        ]
+      },
+      {
+        badge: "📖",
+        title: "Kernwoorden 'gom'",
+        videos: [
+          { title: "Gom kernwoorden", youtubeId: "jgC5l0HC2jY" }
+        ],
+        exercises: [
+          { icon: "🖼️", label: "Match de afbeeldingen met de woorden", url: "https://wordwall.net/resource/120594542" },
+          { icon: "🎧", label: "Welk woord hoor je ?", url: "https://wordwall.net/resource/120596560" },
+          { icon: "🖼️", label: "Match de afbeelding met de woorden 2", url: "https://wordwall.net/resource/110412272" }
+        ]
+      },
+      {
+        badge: "🔤",
+        title: "Gom wisselrijtjes",
+        videos: [
+          { title: "Gom wisselrijtjes", youtubeId: "NKHTWpIyDxY" }
+        ],
+        exercises: []
+      }
+    ]
+  },
+  {
+    id: "doos",
+    label: "doos",
+    svg: SVGS.doos,
+    sections: [
+      {
+        badge: "oo",
+        title: "Klank: oo",
+        videos: [
+          { title: "oo van doos", youtubeId: "iSDfTc8D2a4" }
+        ],
+        exercises: [
+          { icon: "🎧", label: "Hoor je 'o' of 'oo'", url: "https://wordwall.net/resource/112277613" },
+          { icon: "🎧", label: "Hoor je a, e, i, aa, ee, o, oo", url: "https://wordwall.net/resource/112283590" },
+          { icon: "👀", label: "Waar zie je 'oo' ?", url: "https://wordwall.net/resource/85718674" }
+        ]
+      },
+      {
+        badge: "d",
+        title: "Letter: d",
+        videos: [
+          { title: "d van doos", youtubeId: "nZ55RPDs48k" }
+        ],
+        exercises: [
+          { icon: "👀", label: "Zie je 'd' ?", url: "https://wordwall.net/resource/113163285" }
+        ]
+      },
+      {
+        badge: "📖",
+        title: "Kernwoorden 'doos'",
+        videos: [
+          { title: "Doos kernwoorden", youtubeId: "uMVL0FJ-9dA" },
+          { title: "DOOS | Kernwoord 9 | Zwart-op-Wit | Lezen", youtubeId: "oMaw1tyxPYc" }
+        ],
+        exercises: [
+          { icon: "🖼️", label: "Match woord en foto", url: "https://wordwall.net/resource/37895457" },
+          { icon: "✅", label: "Juist of fout ?", url: "https://wordwall.net/resource/38214120" },
+          { icon: "🔤", label: "Kies het juiste woord", url: "https://wordwall.net/resource/112276830" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "vier",
+    label: "vier",
+    svg: SVGS.vier,
+    sections: [
+      {
+        badge: "ie",
+        title: "Klank: ie",
+        videos: [
+          { title: "ie van vier", youtubeId: "0BYLfnqw8Ts" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "v",
+        title: "Letter: v",
+        videos: [
+          { title: "v van vier", youtubeId: "e992W_Q9Hgk" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "📖",
+        title: "Kernwoorden 'vier'",
+        videos: [
+          { title: "VIER | Kernwoord 8 | Zwart-op-Wit | Lezen", youtubeId: "fHMlM_nmo_E" }
+        ],
+        exercises: []
+      }
+    ]
+  },
+  {
+    id: "bus",
+    label: "bus",
+    svg: SVGS.bus,
+    sections: [
+      {
+        badge: "u",
+        title: "Klank: u",
+        videos: [
+          { title: "u van bus", youtubeId: "foCEBgSIJnI" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "b",
+        title: "Letter: b",
+        videos: [
+          { title: "b van bus", youtubeId: "cKhGMhmpd6Q" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "📖",
+        title: "Kernwoorden 'bus'",
+        videos: [
+          { title: "BUS | Kernwoord 10 | Zwart-op-Wit | Lezen", youtubeId: "bLQwH88uwHE" }
+        ],
+        exercises: []
+      }
+    ]
+  },
+  {
+    id: "hijtrein",
+    label: "hij / trein",
+    svg: SVGS.hijtrein,
+    sections: [
+      {
+        badge: "📖",
+        title: "hij / trein",
+        videos: [
+          { title: "trein", youtubeId: "huhNimaFmCA" },
+          { title: "hij", youtubeId: "T1mZ8VN8HfE" }
+        ],
+        exercises: []
+      }
+    ]
+  }
+];
+
+let activeId = "gom";
+
+function renderTabs(){
+  const tabsEl = document.getElementById("word-tabs");
+  tabsEl.innerHTML = TLS2_DATA.map(w => `
+    <button type="button"
+            class="word-tile ${w.id === activeId ? "on" : ""}"
+            role="tab"
+            aria-selected="${w.id === activeId}"
+            onclick="selectWord('${w.id}')">
+      <div class="illus">${w.svg}</div>
+      <span>${w.label}</span>
+    </button>
+  `).join("");
+}
+
+function renderVideo(v){
+  if(v.youtubeId){
+    return `
+      <div class="vid-card">
+        <div class="vid-box">
+          <iframe src="https://www.youtube.com/embed/${v.youtubeId}?rel=0"
+                  title="${v.title}"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="vid-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span>🎬 ${v.title}</span>
+          <a href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener" style="font-size:13px;color:var(--blue);text-decoration:underline;white-space:nowrap">▶️ YouTube</a>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="vid-card">
+      <div class="vid-box">
+        <div class="play-pill" aria-hidden="true">▶</div>
+        <div style="font-weight:800;font-size:17px">${v.title}</div>
+      </div>
+      <div class="vid-label">🎬 ${v.title}</div>
+    </div>
+  `;
+}
+
+function renderExercise(ex){
+  const iconHtml = ex.icon === "kahoot"
+    ? `<span class="kahoot-badge">Kahoot!</span>`
+    : `<span class="ex-icon" aria-hidden="true">${ex.icon}</span><span>${ex.label}</span>`;
+
+  if(ex.url){
+    return `<a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">${iconHtml}</a>`;
+  }
+  return `<div class="ex-card empty" title="Link volgt nog">${iconHtml}</div>`;
+}
+
+function renderContent(){
+  const word = TLS2_DATA.find(w => w.id === activeId);
+  const contentEl = document.getElementById("word-content");
+
+  const sectionsHtml = word.sections.map(sec => `
+    <section class="section-block">
+      <h3 class="section-head">
+        <span class="letter-badge">${sec.badge}</span>
+        <span>${sec.title}</span>
+      </h3>
+      <div class="section-body">
+        ${sec.videos.length ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
+        ${sec.exercises.length ? `<div class="ex-grid">${sec.exercises.map(renderExercise).join("")}</div>` : ""}
+      </div>
+    </section>
+  `).join("");
+
+  contentEl.innerHTML = `
+    <div class="word-banner">
+      <h2>${word.label}</h2>
+      <div class="banner-illus">${word.svg}</div>
+    </div>
+    ${sectionsHtml}
+  `;
+}
+
+function selectWord(id){
+  activeId = id;
+  renderTabs();
+  renderContent();
+}
+
+renderTabs();
+renderContent();
+</script>
+
+</body>
+</html>

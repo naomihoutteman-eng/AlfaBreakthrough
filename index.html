@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alfa Breakthrough 1.1 – Ligo Brugge-Oostende-Westhoek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:#10627F;
+  --blue:#10627F;
+  --teal:#22BDC1;
+  --mint:#DDF3F4;
+  --bg:#FFFFFF;
+  --card:#FFFFFF;
+  --tx:#0B3F52;
+  --line:#BFE6E8;
+  --cta:#C2461A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#8ED8E8;
+    --mint:#14303A;
+    --bg:#0E1F26;
+    --card:#14303A;
+    --tx:#E6F4F7;
+    --line:#24505E;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:400 17px/1.55 Mulish,"Trebuchet MS",Verdana,sans-serif;
+}
+
+/* Header met officieel Ligo-logo op lichte achtergrond */
+header{
+  background:#FFFFFF;
+  border-bottom:3px solid var(--teal);
+  color:#10627F;
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 16px;
+  max-width:960px;
+  margin:0 auto;
+}
+.logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+.badge{
+  background:var(--mint);
+  color:#10627F;
+  font-weight:800;
+  font-size:15px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:2px solid var(--line);
+}
+
+main{
+  max-width:960px;
+  margin:0 auto;
+  padding:24px 16px 48px;
+}
+h1{
+  font-size:clamp(24px,4.5vw,34px);
+  line-height:1.2;
+  font-weight:800;
+  color:var(--blue);
+  margin:0 0 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Raster met de 8 klastegels */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  gap:14px;
+}
+.tile{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:20px 14px;
+  text-align:center;
+  color:var(--blue);
+  font:inherit;
+  font-weight:800;
+  font-size:26px;
+  cursor:pointer;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:transform .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.tile:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+  transform:translateY(-2px);
+}
+.tile:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:2px;
+}
+.icon-wrap{
+  width:68px;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.icon-wrap svg{
+  width:100%;
+  height:100%;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+      <!-- Ligo Logo Brugge-Oostende-Westhoek -->
+      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
+        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
+        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
+        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
+        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
+        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
+        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
+        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
+      </svg>
+    </a>
+    <span class="badge">Alfa Breakthrough 1.1</span>
+  </div>
+</header>
+
+<main>
+  <h1>🏫 Kies je klas</h1>
+
+  <div class="grid">
+    <!-- M1 t.e.m. M4: Spreken icoon -->
+    <a class="tile" href="m1.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M44 74 V67 C34 65 28 57 28 46 C28 33 38 24 50 24 C61 24 68 32 69 42 L74 49 L68 51 V57 C68 61 65 64 60 64 H54 V74" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 55 C62 55 66 53 68 50" fill="none" stroke="#10627F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M77 41 C80 45 80 51 77 55" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M83 36 C88 43 88 53 83 60" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>M1</span>
+    </a>
+
+    <a class="tile" href="m2.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M44 74 V67 C34 65 28 57 28 46 C28 33 38 24 50 24 C61 24 68 32 69 42 L74 49 L68 51 V57 C68 61 65 64 60 64 H54 V74" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 55 C62 55 66 53 68 50" fill="none" stroke="#10627F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M77 41 C80 45 80 51 77 55" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M83 36 C88 43 88 53 83 60" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>M2</span>
+    </a>
+
+    <a class="tile" href="m3.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M44 74 V67 C34 65 28 57 28 46 C28 33 38 24 50 24 C61 24 68 32 69 42 L74 49 L68 51 V57 C68 61 65 64 60 64 H54 V74" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 55 C62 55 66 53 68 50" fill="none" stroke="#10627F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M77 41 C80 45 80 51 77 55" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M83 36 C88 43 88 53 83 60" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>M3</span>
+    </a>
+
+    <a class="tile" href="m4.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M44 74 V67 C34 65 28 57 28 46 C28 33 38 24 50 24 C61 24 68 32 69 42 L74 49 L68 51 V57 C68 61 65 64 60 64 H54 V74" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 55 C62 55 66 53 68 50" fill="none" stroke="#10627F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M77 41 C80 45 80 51 77 55" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M83 36 C88 43 88 53 83 60" fill="none" stroke="#22BDC1" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>M4</span>
+    </a>
+
+    <!-- TLS1 en TLS2: Lezen icoon (TLS2 linkt naar tls2.html) -->
+    <a class="tile" href="tls1.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M50 35 C43 31 33 30 26 32 V65 C33 63 43 64 50 69 C57 64 67 63 74 65 V32 C67 30 57 31 50 35 Z" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linejoin="round"/>
+          <line x1="50" y1="35" x2="50" y2="69" stroke="#10627F" stroke-width="4"/>
+          <line x1="33" y1="42" x2="43" y2="43" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="33" y1="49" x2="43" y2="50" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="33" y1="56" x2="43" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="43" x2="67" y2="42" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="50" x2="67" y2="49" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="57" x2="67" y2="56" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>TLS1</span>
+    </a>
+
+    <a class="tile" href="tls2.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <path d="M50 35 C43 31 33 30 26 32 V65 C33 63 43 64 50 69 C57 64 67 63 74 65 V32 C67 30 57 31 50 35 Z" fill="none" stroke="#10627F" stroke-width="4.5" stroke-linejoin="round"/>
+          <line x1="50" y1="35" x2="50" y2="69" stroke="#10627F" stroke-width="4"/>
+          <line x1="33" y1="42" x2="43" y2="43" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="33" y1="49" x2="43" y2="50" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="33" y1="56" x2="43" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="43" x2="67" y2="42" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="50" x2="67" y2="49" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="57" y1="57" x2="67" y2="56" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>TLS2</span>
+    </a>
+
+    <!-- SZ1 en SZ2: Schrijven icoon in dezelfde stijl -->
+    <a class="tile" href="sz1.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <rect x="30" y="27" width="34" height="46" rx="4" fill="none" stroke="#10627F" stroke-width="4.5"/>
+          <line x1="37" y1="39" x2="54" y2="39" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="37" y1="48" x2="50" y2="48" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="37" y1="57" x2="46" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M51 63 L69 45 L75 51 L57 69 L49 71 Z" fill="#FFFFFF" stroke="#10627F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>SZ1</span>
+    </a>
+
+    <a class="tile" href="sz2.html">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+          <rect x="30" y="27" width="34" height="46" rx="4" fill="none" stroke="#10627F" stroke-width="4.5"/>
+          <line x1="37" y1="39" x2="54" y2="39" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="37" y1="48" x2="50" y2="48" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="37" y1="57" x2="46" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M51 63 L69 45 L75 51 L57 69 L49 71 Z" fill="#FFFFFF" stroke="#10627F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>SZ2</span>
+    </a>
+  </div>
+</main>
+
+</body>
+</html>

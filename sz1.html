@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SZ1 – Alfa Breakthrough 1.1 – Ligo Brugge-Oostende-Westhoek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:#10627F;
+  --blue:#10627F;
+  --teal:#22BDC1;
+  --mint:#DDF3F4;
+  --bg:#FFFFFF;
+  --card:#FFFFFF;
+  --tx:#0B3F52;
+  --line:#BFE6E8;
+  --cta:#C2461A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#8ED8E8;
+    --mint:#14303A;
+    --bg:#0E1F26;
+    --card:#14303A;
+    --tx:#E6F4F7;
+    --line:#24505E;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:400 16px/1.5 Mulish,"Trebuchet MS",Verdana,sans-serif;
+}
+
+/* Header */
+header{
+  background:#FFFFFF;
+  border-bottom:3px solid var(--teal);
+  color:#10627F;
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 16px;
+  max-width:960px;
+  margin:0 auto;
+}
+.logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+.badge{
+  background:var(--mint);
+  color:#10627F;
+  font-weight:800;
+  font-size:15px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:2px solid var(--line);
+}
+
+main{
+  max-width:960px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+
+/* Navigatiebalk bovenaan */
+.top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 14px;
+  font-weight:800;
+  font-size:16px;
+  text-decoration:none;
+}
+.back-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.class-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  font-size:clamp(24px,4vw,32px);
+  font-weight:800;
+  color:var(--blue);
+}
+.class-title svg{
+  width:46px;
+  height:46px;
+}
+
+/* 4 Onderwerp-tegels */
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(130px, 1fr));
+  gap:10px;
+  margin-bottom:22px;
+}
+@media (max-width:650px){
+  .topic-grid{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+.topic-tile{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:12px 10px;
+  text-align:center;
+  color:var(--blue);
+  font:inherit;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:transform .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.topic-tile:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+  transform:translateY(-2px);
+}
+.topic-tile.on{
+  border-color:var(--blue);
+  background:var(--mint);
+  box-shadow:0 3px 10px rgba(16,98,127,.15);
+}
+.topic-tile:focus-visible, .ex-card:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:2px;
+}
+.topic-icon{
+  font-size:32px;
+  line-height:1.1;
+}
+
+/* Onderwerp-banner */
+.topic-banner{
+  background:#2F6164;
+  color:#FFFFFF;
+  border-radius:14px;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:20px;
+}
+.topic-banner h2{
+  margin:0;
+  font-size:clamp(24px,4vw,34px);
+  font-weight:800;
+  color:#FFFFFF;
+  letter-spacing:.3px;
+}
+.topic-banner .banner-icon{
+  font-size:44px;
+  line-height:1;
+}
+
+/* Secties */
+.section-block{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:16px;
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 14px;
+  font-size:19px;
+  font-weight:800;
+  color:var(--blue);
+}
+.letter-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:36px;
+  height:36px;
+  padding:0 10px;
+  border-radius:10px;
+  background:var(--mint);
+  border:2px solid var(--teal);
+  color:#10627F;
+  font-size:20px;
+  font-weight:800;
+}
+
+/* Video + Oefeningen layout */
+.section-body{
+  display:grid;
+  grid-template-columns:minmax(260px, 380px) 1fr;
+  gap:16px;
+  align-items:start;
+}
+.section-body.no-ex{
+  grid-template-columns:minmax(260px, 460px);
+}
+@media (max-width:740px){
+  .section-body, .section-body.no-ex{
+    grid-template-columns:1fr;
+  }
+}
+.vid-stack{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.vid-card{
+  border:2px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.vid-box{
+  aspect-ratio:16/9;
+  background:#18363B;
+  color:#FFFFFF;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  text-align:center;
+}
+.vid-box iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+.play-pill{
+  width:52px;
+  height:36px;
+  border-radius:10px;
+  background:#FF0000;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+.vid-label{
+  padding:8px 12px;
+  font-weight:800;
+  font-size:15px;
+  color:var(--blue);
+  background:var(--mint);
+}
+
+/* Oefenkaarten */
+.ex-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:10px;
+}
+.ex-card{
+  background:var(--mint);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:16px 12px;
+  text-align:center;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:800;
+  font-size:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:110px;
+  transition:border-color .12s ease, transform .12s ease;
+}
+.ex-card:hover{
+  border-color:var(--teal);
+  transform:translateY(-2px);
+}
+.ex-icon{
+  font-size:28px;
+  line-height:1;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo-link" href="index.html" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+      <svg width="245" height="62" viewBox="0 0 380 96" role="img" aria-label="Ligo Centrum voor Basiseducatie Brugge-Oostende-Westhoek">
+        <path d="M6 8 H22 V66 H50 V80 H6 Z" fill="#22BDC1"/>
+        <rect x="60" y="8" width="16" height="16" fill="#10627F"/>
+        <rect x="60" y="30" width="16" height="50" fill="#22BDC1"/>
+        <path d="M114 30 C98 30 88 41 88 55 C88 69 98 80 114 80 C120 80 125 78 128 74 V80 C128 87 122 90 112 90 H94 V96 H113 C131 96 143 88 143 72 V30 H128 V36 C125 32 120 30 114 30 Z M115 66 C107 66 103 61 103 55 C103 49 107 44 115 44 C123 44 128 49 128 55 C128 61 123 66 115 66 Z" fill="#22BDC1"/>
+        <path d="M179 30 C163 30 152 41 152 55 C152 69 163 80 179 80 C195 80 206 69 206 55 C206 41 195 30 179 30 Z M179 66 C171 66 167 61 167 55 C167 49 171 44 179 44 C187 44 191 49 191 55 C191 61 187 66 179 66 Z" fill="#22BDC1"/>
+        <text x="218" y="54" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Centrum voor</text>
+        <text x="218" y="72" font-family="Mulish,sans-serif" font-weight="600" font-size="15.5" fill="#10627F">Basiseducatie</text>
+        <text x="218" y="90" font-family="Mulish,sans-serif" font-weight="800" font-size="15.5" fill="#22BDC1">Brugge-Oostende-Westhoek</text>
+      </svg>
+    </a>
+    <span class="badge">Alfa Breakthrough 1.1</span>
+  </div>
+</header>
+
+<main>
+  <div class="top-row">
+    <a class="back-btn" href="index.html">⬅️ Klassen</a>
+    <h1 class="class-title">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#68D8DC" stroke-width="4.5"/>
+        <rect x="30" y="27" width="34" height="46" rx="4" fill="none" stroke="#10627F" stroke-width="4.5"/>
+        <line x1="37" y1="39" x2="54" y2="39" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="37" y1="48" x2="50" y2="48" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="37" y1="57" x2="46" y2="57" stroke="#22BDC1" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M51 63 L69 45 L75 51 L57 69 L49 71 Z" fill="#FFFFFF" stroke="#10627F" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <span>SZ1</span>
+    </h1>
+  </div>
+
+  <!-- Keuze uit de 4 onderwerpen van SZ1 -->
+  <div class="topic-grid" id="topic-tabs" role="tablist" aria-label="Kies een onderwerp"></div>
+
+  <!-- Inhoud van het gekozen onderwerp -->
+  <div id="topic-content"></div>
+</main>
+
+<script>
+const SZ1_DATA = [
+  {
+    id: "dagen",
+    shortLabel: "Dagen van de week",
+    title: "De dagen van de week",
+    icon: "📅",
+    videos: [
+      { title: "de dagen", youtubeId: "" }
+    ],
+    exercises: [
+      { icon: "🧩", label: "Oefening 1 – Dagen van de week", url: "https://wordwall.net/resource/83465341" },
+      { icon: "🧩", label: "Oefening 2 – Dagen van de week", url: "https://wordwall.net/resource/82597860" }
+    ]
+  },
+  {
+    id: "cijfers",
+    shortLabel: "Cijfers tot 100",
+    title: "De cijfers (tot 100)",
+    icon: "🔢",
+    videos: [
+      { title: "Getallen tot 100", youtubeId: "" }
+    ],
+    exercises: [
+      { icon: "🎯", label: "Oefening – Getallen tot 100", url: "https://wordwall.net/resource/110532110" }
+    ]
+  },
+  {
+    id: "maanden",
+    shortLabel: "Maanden van het jaar",
+    title: "De maanden van het jaar",
+    icon: "🗓️",
+    videos: [
+      { title: "Maandenlied", youtubeId: "" }
+    ],
+    exercises: []
+  },
+  {
+    id: "datum",
+    shortLabel: "De datum",
+    title: "De datum",
+    icon: "✍️",
+    videos: [
+      { title: "Ligo: hoe schrijf je de datum (basis) (ARAASAC)", youtubeId: "" }
+    ],
+    exercises: []
+  }
+];
+
+let activeId = "dagen";
+
+function renderTabs(){
+  const tabsEl = document.getElementById("topic-tabs");
+  tabsEl.innerHTML = SZ1_DATA.map(t => `
+    <button type="button"
+            class="topic-tile ${t.id === activeId ? "on" : ""}"
+            role="tab"
+            aria-selected="${t.id === activeId}"
+            onclick="selectTopic('${t.id}')">
+      <span class="topic-icon" aria-hidden="true">${t.icon}</span>
+      <span>${t.shortLabel}</span>
+    </button>
+  `).join("");
+}
+
+function renderVideo(v){
+  if(v.youtubeId){
+    return `
+      <div class="vid-card">
+        <div class="vid-box">
+          <iframe src="https://www.youtube.com/embed/${v.youtubeId}?rel=0"
+                  title="${v.title}"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="vid-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span>🎬 ${v.title}</span>
+          <a href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener" style="font-size:13px;color:var(--blue);text-decoration:underline;white-space:nowrap">▶️ YouTube</a>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="vid-card">
+      <div class="vid-box">
+        <div class="play-pill" aria-hidden="true">▶</div>
+        <div style="font-weight:800;font-size:17px">${v.title}</div>
+      </div>
+      <div class="vid-label">🎬 ${v.title}</div>
+    </div>
+  `;
+}
+
+function renderExercise(ex){
+  return `
+    <a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">
+      <span class="ex-icon" aria-hidden="true">${ex.icon}</span>
+      <span>${ex.label}</span>
+    </a>
+  `;
+}
+
+function renderContent(){
+  const topic = SZ1_DATA.find(t => t.id === activeId);
+  const contentEl = document.getElementById("topic-content");
+  const hasEx = topic.exercises.length > 0;
+
+  contentEl.innerHTML = `
+    <div class="topic-banner">
+      <h2>${topic.title}</h2>
+      <div class="banner-icon" aria-hidden="true">${topic.icon}</div>
+    </div>
+
+    <section class="section-block">
+      <h3 class="section-head">
+        <span class="letter-badge">${topic.icon}</span>
+        <span>${topic.title}</span>
+      </h3>
+      <div class="section-body ${hasEx ? "" : "no-ex"}">
+        <div class="vid-stack">${topic.videos.map(renderVideo).join("")}</div>
+        ${hasEx ? `<div class="ex-grid">${topic.exercises.map(renderExercise).join("")}</div>` : ""}
+      </div>
+    </section>
+  `;
+}
+
+function selectTopic(id){
+  activeId = id;
+  renderTabs();
+  renderContent();
+}
+
+renderTabs();
+renderContent();
+</script>
+
+</body>
+</html>
