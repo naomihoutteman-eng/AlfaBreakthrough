@@ -355,6 +355,76 @@ main{
   font-weight:800;
   letter-spacing:.3px;
 }
+
+/* Ingebouwde oefening-weergave (vervangt tijdelijk video en tegels voor rustig scherm) */
+.quiz-panel{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.quiz-panel-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:10px 14px;
+  background:var(--mint);
+  border-bottom:2px solid var(--line);
+  font-weight:800;
+  color:var(--blue);
+  font-size:16px;
+}
+.quiz-panel-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.quiz-btn{
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:6px 12px;
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.quiz-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.quiz-btn.close-btn{
+  background:var(--blue);
+  color:#FFFFFF;
+  border-color:var(--blue);
+}
+.quiz-btn.close-btn:hover{
+  opacity:.92;
+  background:var(--blue);
+}
+.quiz-frame{
+  width:100%;
+  height:580px;
+  border:0;
+  display:block;
+}
+@media (max-width:650px){
+  .quiz-frame{
+    height:480px;
+  }
+}
+.ex-card.quiz-trigger{
+  font-family:inherit;
+  cursor:pointer;
+}
+
 </style>
 </head>
 <body>
@@ -462,19 +532,22 @@ const TLS2_DATA = [
     sections: [
       {
         badge: "o",
-        title: "Klank: o",
+        title: "o",
         videos: [
           { title: "o van gom", youtubeId: "s_0pWAUaQLQ" }
         ],
         exercises: [
           { icon: "🎧", label: "hoor je 'o' of 'e'", url: "https://wordwall.net/resource/121172475" },
           { icon: "🎧", label: "hoor je 'o', 'a' of 'e'", url: "https://wordwall.net/resource/110415768" },
-          { icon: "🎧", label: "hoor je 'o' ?", url: "https://wordwall.net/resource/121171307" }
+          { icon: "🎧", label: "hoor je 'o' ?", url: "https://wordwall.net/resource/121171307" },
+          { icon: "📝", label: "Quiz: a of o", url: "https://www.bookwidgets.com/play/BlqotgkZ-iQAFUwk4_AAAA/9CRDJ9F/tls-2-a-o?teacher_id=4958571769888768" },
+          { icon: "📝", label: "Quiz: waar hoor je 'o' ?", url: "https://www.bookwidgets.com/play/oc61OJ_h-iQAEUpY4_AAAA/4CRP34W/tls-2-waar-ho?teacher_id=4958571769888768" },
+          { icon: "📝", label: "Quiz: luister ('o' of 'e')", url: "https://www.bookwidgets.com/play/Q2rXKzU8-iQAEtdS5_AAAA/PCRCUPA/tls-2-luister-e?teacher_id=4958571769888768" }
         ]
       },
       {
         badge: "g",
-        title: "Letter: g",
+        title: "g",
         videos: [
           { title: "g van gom", youtubeId: "GmQoiTNT3Ms" }
         ],
@@ -491,7 +564,8 @@ const TLS2_DATA = [
         exercises: [
           { icon: "🖼️", label: "Match de afbeeldingen met de woorden", url: "https://wordwall.net/resource/120594542" },
           { icon: "🎧", label: "Welk woord hoor je ?", url: "https://wordwall.net/resource/120596560" },
-          { icon: "🖼️", label: "Match de afbeelding met de woorden 2", url: "https://wordwall.net/resource/110412272" }
+          { icon: "🖼️", label: "Match de afbeelding met de woorden 2", url: "https://wordwall.net/resource/110412272" },
+          { icon: "📝", label: "Quiz: gom (luister)", url: "https://www.bookwidgets.com/play/TxxTR3fb-iQAE4sp3fAAAA/4CRPT46/tls-2-gom-luist?teacher_id=4958571769888768" }
         ]
       },
       {
@@ -511,7 +585,7 @@ const TLS2_DATA = [
     sections: [
       {
         badge: "oo",
-        title: "Klank: oo",
+        title: "oo",
         videos: [
           { title: "oo van doos", youtubeId: "iSDfTc8D2a4" }
         ],
@@ -523,7 +597,7 @@ const TLS2_DATA = [
       },
       {
         badge: "d",
-        title: "Letter: d",
+        title: "d",
         videos: [
           { title: "d van doos", youtubeId: "nZ55RPDs48k" }
         ],
@@ -553,7 +627,7 @@ const TLS2_DATA = [
     sections: [
       {
         badge: "ie",
-        title: "Klank: ie",
+        title: "ie",
         videos: [
           { title: "ie van vier", youtubeId: "0BYLfnqw8Ts" }
         ],
@@ -561,7 +635,7 @@ const TLS2_DATA = [
       },
       {
         badge: "v",
-        title: "Letter: v",
+        title: "v",
         videos: [
           { title: "v van vier", youtubeId: "e992W_Q9Hgk" }
         ],
@@ -584,7 +658,7 @@ const TLS2_DATA = [
     sections: [
       {
         badge: "u",
-        title: "Klank: u",
+        title: "u",
         videos: [
           { title: "u van bus", youtubeId: "foCEBgSIJnI" }
         ],
@@ -592,7 +666,7 @@ const TLS2_DATA = [
       },
       {
         badge: "b",
-        title: "Letter: b",
+        title: "b",
         videos: [
           { title: "b van bus", youtubeId: "cKhGMhmpd6Q" }
         ],
@@ -627,6 +701,7 @@ const TLS2_DATA = [
 ];
 
 let activeId = "gom";
+let openQuizzes = {};
 
 function renderTabs(){
   const tabsEl = document.getElementById("word-tabs");
@@ -671,13 +746,21 @@ function renderVideo(v){
   `;
 }
 
-function renderExercise(ex){
+function getEmbedUrl(url){
+  const wwMatch = url.match(/wordwall\.net\/(?:[a-z]{2}\/)?resource\/(\d+)/i);
+  if(wwMatch){
+    return `https://wordwall.net/embed/${wwMatch[1]}`;
+  }
+  return url;
+}
+
+function renderExercise(ex, secIdx, exIdx){
   const iconHtml = ex.icon === "kahoot"
     ? `<span class="kahoot-badge">Kahoot!</span>`
     : `<span class="ex-icon" aria-hidden="true">${ex.icon}</span><span>${ex.label}</span>`;
 
   if(ex.url){
-    return `<a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">${iconHtml}</a>`;
+    return `<button type="button" class="ex-card quiz-trigger" onclick="toggleQuiz(${secIdx}, ${exIdx})">${iconHtml}</button>`;
   }
   return `<div class="ex-card empty" title="Link volgt nog">${iconHtml}</div>`;
 }
@@ -686,18 +769,35 @@ function renderContent(){
   const word = TLS2_DATA.find(w => w.id === activeId);
   const contentEl = document.getElementById("word-content");
 
-  const sectionsHtml = word.sections.map(sec => `
-    <section class="section-block">
+  const sectionsHtml = word.sections.map((sec, secIdx) => {
+    const activeExIdx = openQuizzes[secIdx];
+    const activeQuiz = activeExIdx !== undefined ? sec.exercises[activeExIdx] : null;
+    return `
+    <section class="section-block" id="sec-${secIdx}">
       <h3 class="section-head">
         <span class="letter-badge">${sec.badge}</span>
-        <span>${sec.title}</span>
+        ${sec.title && sec.title !== sec.badge ? `<span>${sec.title}</span>` : ""}
       </h3>
-      <div class="section-body">
-        ${sec.videos.length ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
-        ${sec.exercises.length ? `<div class="ex-grid">${sec.exercises.map(renderExercise).join("")}</div>` : ""}
-      </div>
+      ${activeQuiz ? `
+        <div class="quiz-panel">
+          <div class="quiz-panel-bar">
+            <span>${activeQuiz.icon === "kahoot" ? "🎮 Kahoot!" : `${activeQuiz.icon} ${activeQuiz.label}`}</span>
+            <div class="quiz-panel-actions">
+              <a class="quiz-btn" href="${activeQuiz.url}" target="_blank" rel="noopener">↗️ Nieuw tabblad</a>
+              <button type="button" class="quiz-btn close-btn" onclick="closeQuiz(${secIdx})">⬅️ Terug naar overzicht</button>
+            </div>
+          </div>
+          <iframe class="quiz-frame" src="${getEmbedUrl(activeQuiz.url)}" title="${activeQuiz.label}" allow="microphone; autoplay; fullscreen"></iframe>
+        </div>
+      ` : `
+        <div class="section-body">
+          ${sec.videos.length ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
+          ${sec.exercises.length ? `<div class="ex-grid">${sec.exercises.map((ex, exIdx) => renderExercise(ex, secIdx, exIdx)).join("")}</div>` : ""}
+        </div>
+      `}
     </section>
-  `).join("");
+  `;
+  }).join("");
 
   contentEl.innerHTML = `
     <div class="word-banner">
@@ -710,7 +810,22 @@ function renderContent(){
 
 function selectWord(id){
   activeId = id;
+  openQuizzes = {};
   renderTabs();
+  renderContent();
+}
+
+function toggleQuiz(secIdx, exIdx){
+  if(openQuizzes[secIdx] === exIdx){
+    delete openQuizzes[secIdx];
+  } else {
+    openQuizzes[secIdx] = exIdx;
+  }
+  renderContent();
+}
+
+function closeQuiz(secIdx){
+  delete openQuizzes[secIdx];
   renderContent();
 }
 
