@@ -165,7 +165,7 @@ main{
   background:var(--mint);
   box-shadow:0 3px 10px rgba(16,98,127,.15);
 }
-.word-tile:focus-visible, .ex-card:focus-visible{
+.word-tile:focus-visible, .ex-card:focus-visible, .level-back-btn:focus-visible{
   outline:3px solid var(--teal);
   outline-offset:2px;
 }
@@ -234,8 +234,8 @@ main{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:36px;
-  height:36px;
+  min-width:38px;
+  height:38px;
   padding:0 10px;
   border-radius:10px;
   background:var(--mint);
@@ -243,6 +243,11 @@ main{
   color:#10627F;
   font-size:20px;
   font-weight:800;
+}
+.letter-badge svg{
+  height:24px;
+  width:auto;
+  display:block;
 }
 
 /* Compactere Video + Oefeningen layout */
@@ -304,28 +309,63 @@ main{
   background:var(--mint);
 }
 
-/* Compactere Oefenkaarten */
+/* Oefeningen kolom (niveaus + oefentegels) */
+.ex-area{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.level-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--mint);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+}
+.level-back-btn{
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:6px 12px;
+  font:inherit;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.level-back-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
 .ex-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   gap:10px;
 }
 .ex-card{
   background:var(--mint);
   border:2px solid var(--line);
   border-radius:12px;
-  padding:14px 12px;
+  padding:16px 12px;
   text-align:center;
   color:var(--blue);
   text-decoration:none;
+  font:inherit;
   font-weight:800;
   font-size:16px;
+  cursor:pointer;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  min-height:105px;
+  gap:6px;
+  min-height:96px;
   transition:border-color .12s ease, transform .12s ease;
 }
 .ex-card:hover{
@@ -335,28 +375,35 @@ main{
 .ex-card.empty{
   background:var(--bg);
   border-style:dashed;
-  opacity:.75;
+  opacity:.8;
   cursor:default;
 }
 .ex-card.empty:hover{
   transform:none;
   border-color:var(--line);
 }
-.ex-icon{
+.star-level{
   font-size:28px;
+  line-height:1.1;
+  letter-spacing:3px;
+}
+.soon-tag{
+  font-size:14px;
+  font-weight:800;
+  opacity:.9;
+}
+.ex-num{
+  font-size:24px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:.5px;
+}
+.ex-icon{
+  font-size:26px;
   line-height:1;
 }
-.kahoot-badge{
-  background:#46178F;
-  color:#FFFFFF;
-  padding:6px 16px;
-  border-radius:999px;
-  font-size:18px;
-  font-weight:800;
-  letter-spacing:.3px;
-}
 
-/* Ingebouwde oefening-weergave (vervangt tijdelijk video en tegels voor rustig scherm) */
+/* Ingebouwde oefening-weergave */
 .quiz-panel{
   border:2px solid var(--teal);
   border-radius:12px;
@@ -374,7 +421,12 @@ main{
   border-bottom:2px solid var(--line);
   font-weight:800;
   color:var(--blue);
-  font-size:16px;
+  font-size:18px;
+}
+.quiz-panel-title{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
 }
 .quiz-panel-actions{
   display:flex;
@@ -420,11 +472,6 @@ main{
     height:480px;
   }
 }
-.ex-card.quiz-trigger{
-  font-family:inherit;
-  cursor:pointer;
-}
-
 </style>
 </head>
 <body>
@@ -524,6 +571,7 @@ const SVGS = {
   </svg>`
 };
 
+/* level: 1 = makkelijk (⭐), 2 = gemiddeld (⭐⭐), 3 = moeilijk (⭐⭐⭐) */
 const TLS2_DATA = [
   {
     id: "gom",
@@ -537,10 +585,10 @@ const TLS2_DATA = [
           { title: "o van gom", youtubeId: "s_0pWAUaQLQ" }
         ],
         exercises: [
-          { icon: "🎧", label: "hoor je 'o' of 'e'", url: "https://wordwall.net/resource/121172475", embedUrl: "https://wordwall.net/nl/embed/68b7be8c6e404658adabd31dcecb021b?themeId=1&templateId=5&fontStackId=0" },
-          { icon: "🎧", label: "hoor je 'o', 'a' of 'e'", url: "https://wordwall.net/resource/110415768", embedUrl: "https://wordwall.net/nl/embed/14cf4466e9bb4adcb785f4a4d4c87f42?themeId=1&templateId=5&fontStackId=15" },
-          { icon: "🎧", label: "hoor je 'o' ?", url: "https://wordwall.net/resource/121171307", embedUrl: "https://wordwall.net/nl/embed/90f979d3cde443e2815f462168cd775b?themeId=1&templateId=35&fontStackId=12" },
-          { icon: "📝", label: "Quiz: a of o", url: "https://www.bookwidgets.com/play/BlqotgkZ-iQAFUwk4_AAAA/9CRDJ9F/tls-2-a-o?teacher_id=4958571769888768" }
+          { level: 1, url: "https://wordwall.net/resource/121172475", embedUrl: "https://wordwall.net/nl/embed/68b7be8c6e404658adabd31dcecb021b?themeId=1&templateId=5&fontStackId=0" },
+          { level: 1, url: "https://wordwall.net/resource/110415768", embedUrl: "https://wordwall.net/nl/embed/14cf4466e9bb4adcb785f4a4d4c87f42?themeId=1&templateId=5&fontStackId=15" },
+          { level: 1, url: "https://wordwall.net/resource/121171307", embedUrl: "https://wordwall.net/nl/embed/90f979d3cde443e2815f462168cd775b?themeId=1&templateId=35&fontStackId=12" },
+          { level: 1, url: "https://www.bookwidgets.com/play/BlqotgkZ-iQAFUwk4_AAAA/9CRDJ9F/tls-2-a-o?teacher_id=4958571769888768" }
         ]
       },
       {
@@ -550,29 +598,29 @@ const TLS2_DATA = [
           { title: "g van gom", youtubeId: "GmQoiTNT3Ms" }
         ],
         exercises: [
-          { icon: "👀", label: "zie je 'g' ?", url: "https://wordwall.net/resource/63989970", embedUrl: "https://wordwall.net/nl/embed/5c927a84739d4adc9b821f6e3850c634?themeId=22&templateId=45&fontStackId=21" },
-          { icon: "📝", label: "Quiz: waar hoor je 'g' ?", url: "https://www.bookwidgets.com/play/oc61OJ_h-iQAEUpY4_AAAA/4CRP34W/tls-2-waar-ho?teacher_id=4958571769888768" }
+          { level: 1, url: "https://wordwall.net/resource/63989970", embedUrl: "https://wordwall.net/nl/embed/5c927a84739d4adc9b821f6e3850c634?themeId=22&templateId=45&fontStackId=21" },
+          { level: 2, url: "https://www.bookwidgets.com/play/oc61OJ_h-iQAEUpY4_AAAA/4CRP34W/tls-2-waar-ho?teacher_id=4958571769888768" }
         ]
       },
       {
-        badge: "📖",
+        badge: SVGS.gom,
         title: "Kernwoorden 'gom'",
         videos: [
           { title: "Gom kernwoorden", youtubeId: "jgC5l0HC2jY" }
         ],
         exercises: [
-          { icon: "🖼️", label: "Match de afbeeldingen met de woorden", url: "https://wordwall.net/resource/120594542", embedUrl: "https://wordwall.net/nl/embed/7cd9b3f5856e4a4f8bc99fdee65236f1?themeId=1&templateId=3&fontStackId=12" },
-          { icon: "🎧", label: "Welk woord hoor je ?", url: "https://wordwall.net/resource/120596560", embedUrl: "https://wordwall.net/nl/embed/71f22c5874a9477fa076fbc3dd53f6bb?themeId=1&templateId=46&fontStackId=15" },
-          { icon: "🖼️", label: "Match de afbeelding met de woorden 2", url: "https://wordwall.net/resource/110412272", embedUrl: "https://wordwall.net/nl/embed/82eb12a853da47abafb82b72081484fd?themeId=1&templateId=3&fontStackId=0" },
-          { icon: "📝", label: "Quiz: gom (luister)", url: "https://www.bookwidgets.com/play/TxxTR3fb-iQAE4sp3fAAAA/4CRPT46/tls-2-gom-luist?teacher_id=4958571769888768" },
-          { icon: "✍️", label: "Quiz: luister en schrijf", url: "https://www.bookwidgets.com/play/Q2rXKzU8-iQAEtdS5_AAAA/PCRCUPA/tls-2-luister-e?teacher_id=4958571769888768" }
+          { level: 1, url: "https://wordwall.net/resource/120594542/cbe-bow-nta-tls-2-na-boekje-gom", embedUrl: "https://wordwall.net/nl/embed/7cd9b3f5856e4a4f8bc99fdee65236f1?themeId=1&templateId=3&fontStackId=12" },
+          { level: 2, url: "https://wordwall.net/resource/120596560/cbe-bow-nta-tls2-luister-welk-woord-hoor-je-tot-en-met-gom", embedUrl: "https://wordwall.net/nl/embed/71f22c5874a9477fa076fbc3dd53f6bb?themeId=1&templateId=46&fontStackId=15" },
+          { level: 2, url: "https://wordwall.net/resource/110412272/cbe-bow-tls2-mmkm-en-mkmm-woorden-matchen-met-foto-gom", embedUrl: "https://wordwall.net/nl/embed/82eb12a853da47abafb82b72081484fd?themeId=1&templateId=3&fontStackId=0" },
+          { level: 3, url: "https://www.bookwidgets.com/play/TxxTR3fb-iQAE4sp3fAAAA/4CRPT46/tls-2-gom-luist?teacher_id=4958571769888768" },
+          { level: 3, url: "https://www.bookwidgets.com/play/Q2rXKzU8-iQAEtdS5_AAAA/PCRCUPA/tls-2-luister-e?teacher_id=4958571769888768" }
         ]
       },
       {
-        badge: "🔤",
-        title: "Gom wisselrijtjes",
+        badge: "📖",
+        title: "Lees",
         videos: [
-          { title: "Gom wisselrijtjes", youtubeId: "NKHTWpIyDxY" }
+          { title: "Lees", youtubeId: "NKHTWpIyDxY" }
         ],
         exercises: []
       }
@@ -590,9 +638,9 @@ const TLS2_DATA = [
           { title: "oo van doos", youtubeId: "iSDfTc8D2a4" }
         ],
         exercises: [
-          { icon: "🎧", label: "Hoor je 'o' of 'oo'", url: "https://wordwall.net/resource/112277613", embedUrl: "https://wordwall.net/nl/embed/8d4dca688b7f4f0b87884019110cfd4a?themeId=1&templateId=2&fontStackId=0" },
-          { icon: "🎧", label: "Hoor je a, e, i, aa, ee, o, oo", url: "https://wordwall.net/resource/112283590", embedUrl: "https://wordwall.net/nl/embed/78f76112bf0248209b4d74356659968f?themeId=1&templateId=5&fontStackId=15" },
-          { icon: "👀", label: "Waar zie je 'oo' ?", url: "https://wordwall.net/resource/85718674", embedUrl: "https://wordwall.net/nl/embed/ac4224e7449447babc666d9d6bc82b1e?themeId=22&templateId=45&fontStackId=15" }
+          { level: 1, url: "https://wordwall.net/resource/112277613", embedUrl: "https://wordwall.net/nl/embed/8d4dca688b7f4f0b87884019110cfd4a?themeId=1&templateId=2&fontStackId=0" },
+          { level: 1, url: "https://wordwall.net/resource/112283590", embedUrl: "https://wordwall.net/nl/embed/78f76112bf0248209b4d74356659968f?themeId=1&templateId=5&fontStackId=15" },
+          { level: 1, url: "https://wordwall.net/resource/85718674", embedUrl: "https://wordwall.net/nl/embed/ac4224e7449447babc666d9d6bc82b1e?themeId=22&templateId=45&fontStackId=15" }
         ]
       },
       {
@@ -602,21 +650,30 @@ const TLS2_DATA = [
           { title: "d van doos", youtubeId: "nZ55RPDs48k" }
         ],
         exercises: [
-          { icon: "👀", label: "Zie je 'd' ?", url: "https://wordwall.net/resource/113163285", embedUrl: "https://wordwall.net/nl/embed/a22de6488f914920b2dd2f70229fd6ee?themeId=22&templateId=45&fontStackId=0" }
+          { level: 1, url: "https://wordwall.net/resource/113163285", embedUrl: "https://wordwall.net/nl/embed/a22de6488f914920b2dd2f70229fd6ee?themeId=22&templateId=45&fontStackId=0" },
+          { level: 1, url: "https://wordwall.net/nl/resource/113162939/cbe-bow-nta-tls2-hoor-je-p-of-d" }
         ]
       },
       {
-        badge: "📖",
+        badge: SVGS.doos,
         title: "Kernwoorden 'doos'",
         videos: [
           { title: "Doos kernwoorden", youtubeId: "uMVL0FJ-9dA" },
           { title: "DOOS | Kernwoord 9 | Zwart-op-Wit | Lezen", youtubeId: "oMaw1tyxPYc" }
         ],
         exercises: [
-          { icon: "🖼️", label: "Match woord en foto", url: "https://wordwall.net/resource/37895457", embedUrl: "https://wordwall.net/nl/embed/8b93fd159705a06fa118a6c05faa853b?themeId=62&templateId=3&fontStackId=15" },
-          { icon: "✅", label: "Juist of fout ?", url: "https://wordwall.net/resource/38214120", embedUrl: "https://wordwall.net/nl/embed/ff9cfc0f473d46587ac9c6179d25494b?themeId=48&templateId=35&fontStackId=15" },
-          { icon: "🔤", label: "Kies het juiste woord", url: "https://wordwall.net/resource/112276830", embedUrl: "https://wordwall.net/nl/embed/2f6b2b8d92274b089babb7a89858253b?themeId=1&templateId=46&fontStackId=0" }
+          { level: 1, url: "https://wordwall.net/resource/37895457/cbe-bow-nta-tls-2-quiz-kernwoorden-doos", embedUrl: "https://wordwall.net/nl/embed/8b93fd159705a06fa118a6c05faa853b?themeId=62&templateId=3&fontStackId=15" },
+          { level: 2, url: "https://wordwall.net/resource/38214120/cbe-bow-nta-tls-2-juist-of-fout", embedUrl: "https://wordwall.net/nl/embed/ff9cfc0f473d46587ac9c6179d25494b?themeId=48&templateId=35&fontStackId=15" },
+          { level: 2, url: "https://wordwall.net/resource/112276830/cbe-bow-nta-tls2-mmkm-en-mkmm-tot-en-met-doos", embedUrl: "https://wordwall.net/nl/embed/2f6b2b8d92274b089babb7a89858253b?themeId=1&templateId=46&fontStackId=0" }
         ]
+      },
+      {
+        badge: "📖",
+        title: "Lees",
+        videos: [
+          { title: "Lees", youtubeId: "l13xRjTFLLI" }
+        ],
+        exercises: []
       }
     ]
   },
@@ -631,7 +688,14 @@ const TLS2_DATA = [
         videos: [
           { title: "ie van vier", youtubeId: "0BYLfnqw8Ts" }
         ],
-        exercises: []
+        exercises: [
+          { level: 1, url: "https://wordwall.net/nl/resource/38628519/cbe-bow-nta-tls-2-quiz-i-of-ee-of-ie" },
+          { level: 1, url: "https://wordwall.net/nl/resource/125604351/tls-2-herken-je-ie" },
+          { level: 1, url: "https://wordwall.net/nl/resource/113078437/cbe-bow-nta-tls2-hoor-je-ie-ee-i-oo-of-o-quiz" },
+          { level: 2, url: "https://wordwall.net/nl/resource/113078348/cbe-bow-nta-tls2-hoor-je-ie-ee-i-oo-of-o" },
+          { level: 2, url: "https://wordwall.net/nl/resource/125126848/tls-2-hoor-je-ie" },
+          { level: 2, url: "https://wordwall.net/nl/resource/112705702/cbe-bow-nta-tls2-hoor-je-ie-ee-o-oo-a-of-aa" }
+        ]
       },
       {
         badge: "v",
@@ -642,10 +706,23 @@ const TLS2_DATA = [
         exercises: []
       },
       {
-        badge: "📖",
+        badge: SVGS.vier,
         title: "Kernwoorden 'vier'",
         videos: [
           { title: "VIER | Kernwoord 8 | Zwart-op-Wit | Lezen", youtubeId: "fHMlM_nmo_E" }
+        ],
+        exercises: [
+          { level: 1, url: "https://wordwall.net/nl/resource/112702104/cbe-bow-nta-tls2-tem-vier-woorden-verbinden-cijfers-en" },
+          { level: 2, url: "https://wordwall.net/nl/resource/38000739/cbe-bow-nta-tls-2-kernwoorden-ie" },
+          { level: 3, url: "https://wordwall.net/nl/resource/112703590/cbe-bow-nta-tls2-woordzoeker-tot-en-met-vier-met-mkmm-en-mmkm" },
+          { level: 3, url: "https://wordwall.net/nl/resource/109020862/cbe-bow-nta-tls-2-begrijpend-lezen" }
+        ]
+      },
+      {
+        badge: "📖",
+        title: "Lees",
+        videos: [
+          { title: "Lees", driveId: "1wAdKcM5naeQ34G7R_9wOLwuw88ccw4ZC" }
         ],
         exercises: []
       }
@@ -662,7 +739,10 @@ const TLS2_DATA = [
         videos: [
           { title: "u van bus", youtubeId: "foCEBgSIJnI" }
         ],
-        exercises: []
+        exercises: [
+          { level: 1, comingSoon: true },
+          { level: 2, comingSoon: true }
+        ]
       },
       {
         badge: "b",
@@ -670,15 +750,21 @@ const TLS2_DATA = [
         videos: [
           { title: "b van bus", youtubeId: "cKhGMhmpd6Q" }
         ],
-        exercises: []
+        exercises: [
+          { level: 1, comingSoon: true },
+          { level: 2, comingSoon: true }
+        ]
       },
       {
-        badge: "📖",
+        badge: SVGS.bus,
         title: "Kernwoorden 'bus'",
         videos: [
           { title: "BUS | Kernwoord 10 | Zwart-op-Wit | Lezen", youtubeId: "bLQwH88uwHE" }
         ],
-        exercises: []
+        exercises: [
+          { level: 1, comingSoon: true },
+          { level: 2, comingSoon: true }
+        ]
       }
     ]
   },
@@ -688,20 +774,35 @@ const TLS2_DATA = [
     svg: SVGS.hijtrein,
     sections: [
       {
-        badge: "📖",
+        badge: SVGS.hijtrein,
         title: "hij / trein",
         videos: [
           { title: "trein", youtubeId: "huhNimaFmCA" },
           { title: "hij", youtubeId: "T1mZ8VN8HfE" }
         ],
-        exercises: []
+        exercises: [
+          { level: 1, comingSoon: true },
+          { level: 2, comingSoon: true }
+        ]
       }
     ]
   }
 ];
 
+const LEVEL_NAMES = {
+  1: "Niveau 1 (makkelijk)",
+  2: "Niveau 2 (gemiddeld)",
+  3: "Niveau 3 (moeilijk)"
+};
+
 let activeId = "gom";
+let selectedLevels = {};
 let openQuizzes = {};
+
+function renderStars(level){
+  const count = Math.max(1, Math.min(3, level || 1));
+  return "⭐".repeat(count);
+}
 
 function renderTabs(){
   const tabsEl = document.getElementById("word-tabs");
@@ -735,6 +836,22 @@ function renderVideo(v){
       </div>
     `;
   }
+  if(v.driveId){
+    return `
+      <div class="vid-card">
+        <div class="vid-box">
+          <iframe src="https://drive.google.com/file/d/${v.driveId}/preview"
+                  title="${v.title}"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="vid-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span>🎬 ${v.title}</span>
+          <a href="https://drive.google.com/file/d/${v.driveId}/view" target="_blank" rel="noopener" style="font-size:13px;color:var(--blue);text-decoration:underline;white-space:nowrap">▶️ Google Drive</a>
+        </div>
+      </div>
+    `;
+  }
   return `
     <div class="vid-card">
       <div class="vid-box">
@@ -756,18 +873,66 @@ function getEmbedUrl(ex){
   return ex.embedUrl || ex.url;
 }
 
-function renderExercise(ex, secIdx, exIdx){
-  const iconHtml = ex.icon === "kahoot"
-    ? `<span class="kahoot-badge">Kahoot!</span>`
-    : `<span class="ex-icon" aria-hidden="true">${ex.icon}</span><span>${ex.label}</span>`;
+function renderLevelExerciseTile(ex, secIdx, level, idxInLevel){
+  const num = idxInLevel + 1;
+  const ariaLabel = `${LEVEL_NAMES[level]} – OEF ${num}`;
+  const innerHtml = `<span class="ex-num">OEF ${num}</span>`;
 
   if(canEmbedInline(ex)){
-    return `<button type="button" class="ex-card quiz-trigger" onclick="toggleQuiz(${secIdx}, ${exIdx})">${iconHtml}</button>`;
+    return `<button type="button" class="ex-card" aria-label="${ariaLabel}" title="${ariaLabel}" onclick="openQuiz(${secIdx}, ${level}, ${idxInLevel})">${innerHtml}</button>`;
   }
   if(ex.url){
-    return `<a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">${iconHtml}</a>`;
+    return `<a class="ex-card" href="${ex.url}" target="_blank" rel="noopener" aria-label="${ariaLabel}" title="${ariaLabel}">${innerHtml}</a>`;
   }
-  return `<div class="ex-card empty" title="Link volgt nog">${iconHtml}</div>`;
+  return `<div class="ex-card empty" aria-label="${ariaLabel}">${innerHtml}</div>`;
+}
+
+function renderRightArea(sec, secIdx){
+  if(!sec.exercises.length) return "";
+
+  const chosenLevel = selectedLevels[secIdx];
+
+  if(!chosenLevel){
+    const levels = [1, 2, 3].filter(lvl => sec.exercises.some(ex => (ex.level || 1) === lvl));
+    return `
+      <div class="ex-grid">
+        ${levels.map(lvl => {
+          const items = sec.exercises.filter(ex => (ex.level || 1) === lvl);
+          const isSoon = items.every(ex => ex.comingSoon);
+          if(isSoon){
+            return `
+              <div class="ex-card empty" aria-label="${LEVEL_NAMES[lvl]} – Binnenkort" title="${LEVEL_NAMES[lvl]} – Binnenkort">
+                <span class="star-level" aria-hidden="true">${renderStars(lvl)}</span>
+                <span class="soon-tag">⏳ Binnenkort</span>
+              </div>
+            `;
+          }
+          return `
+            <button type="button"
+                    class="ex-card"
+                    aria-label="${LEVEL_NAMES[lvl]}"
+                    title="${LEVEL_NAMES[lvl]}"
+                    onclick="selectLevel(${secIdx}, ${lvl})">
+              <span class="star-level" aria-hidden="true">${renderStars(lvl)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  const levelExercises = sec.exercises.filter(ex => (ex.level || 1) === chosenLevel);
+  return `
+    <div class="ex-area">
+      <div class="level-header">
+        <span class="star-level" style="font-size:22px" aria-hidden="true">${renderStars(chosenLevel)}</span>
+        <button type="button" class="level-back-btn" onclick="clearLevel(${secIdx})">⬅️ Sterren</button>
+      </div>
+      <div class="ex-grid">
+        ${levelExercises.map((ex, idx) => renderLevelExerciseTile(ex, secIdx, chosenLevel, idx)).join("")}
+      </div>
+    </div>
+  `;
 }
 
 function renderContent(){
@@ -775,8 +940,13 @@ function renderContent(){
   const contentEl = document.getElementById("word-content");
 
   const sectionsHtml = word.sections.map((sec, secIdx) => {
-    const activeExIdx = openQuizzes[secIdx];
-    const activeQuiz = activeExIdx !== undefined ? sec.exercises[activeExIdx] : null;
+    const activeQuizInfo = openQuizzes[secIdx];
+    let activeQuiz = null;
+    if(activeQuizInfo){
+      const levelExercises = sec.exercises.filter(ex => (ex.level || 1) === activeQuizInfo.level);
+      activeQuiz = levelExercises[activeQuizInfo.idx] || null;
+    }
+
     return `
     <section class="section-block" id="sec-${secIdx}">
       <h3 class="section-head">
@@ -786,18 +956,21 @@ function renderContent(){
       ${activeQuiz ? `
         <div class="quiz-panel">
           <div class="quiz-panel-bar">
-            <span>${activeQuiz.icon === "kahoot" ? "🎮 Kahoot!" : `${activeQuiz.icon} ${activeQuiz.label}`}</span>
+            <div class="quiz-panel-title">
+              <span class="star-level" style="font-size:22px">${renderStars(activeQuizInfo.level)}</span>
+              <span>OEF ${activeQuizInfo.idx + 1}</span>
+            </div>
             <div class="quiz-panel-actions">
               <a class="quiz-btn" href="${activeQuiz.url}" target="_blank" rel="noopener">↗️ Nieuw tabblad</a>
-              <button type="button" class="quiz-btn close-btn" onclick="closeQuiz(${secIdx})">⬅️ Terug naar overzicht</button>
+              <button type="button" class="quiz-btn close-btn" onclick="closeQuiz(${secIdx})">⬅️ Terug</button>
             </div>
           </div>
-          <iframe class="quiz-frame" src="${getEmbedUrl(activeQuiz)}" title="${activeQuiz.label}" allow="microphone; autoplay; fullscreen"></iframe>
+          <iframe class="quiz-frame" src="${getEmbedUrl(activeQuiz)}" title="${LEVEL_NAMES[activeQuizInfo.level]} – OEF ${activeQuizInfo.idx + 1}" allow="microphone; autoplay; fullscreen"></iframe>
         </div>
       ` : `
         <div class="section-body">
           ${sec.videos.length ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
-          ${sec.exercises.length ? `<div class="ex-grid">${sec.exercises.map((ex, exIdx) => renderExercise(ex, secIdx, exIdx)).join("")}</div>` : ""}
+          ${renderRightArea(sec, secIdx)}
         </div>
       `}
     </section>
@@ -815,17 +988,26 @@ function renderContent(){
 
 function selectWord(id){
   activeId = id;
+  selectedLevels = {};
   openQuizzes = {};
   renderTabs();
   renderContent();
 }
 
-function toggleQuiz(secIdx, exIdx){
-  if(openQuizzes[secIdx] === exIdx){
-    delete openQuizzes[secIdx];
-  } else {
-    openQuizzes[secIdx] = exIdx;
-  }
+function selectLevel(secIdx, level){
+  selectedLevels[secIdx] = level;
+  delete openQuizzes[secIdx];
+  renderContent();
+}
+
+function clearLevel(secIdx){
+  delete selectedLevels[secIdx];
+  delete openQuizzes[secIdx];
+  renderContent();
+}
+
+function openQuiz(secIdx, level, idx){
+  openQuizzes[secIdx] = { level, idx };
   renderContent();
 }
 

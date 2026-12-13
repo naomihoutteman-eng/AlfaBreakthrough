@@ -125,7 +125,7 @@ main{
   height:46px;
 }
 
-/* 4 Onderwerp-tegels */
+/* Onderwerp-tegels */
 .topic-grid{
   display:grid;
   grid-template-columns:repeat(4, minmax(130px, 1fr));
@@ -165,7 +165,7 @@ main{
   background:var(--mint);
   box-shadow:0 3px 10px rgba(16,98,127,.15);
 }
-.topic-tile:focus-visible, .ex-card:focus-visible{
+.topic-tile:focus-visible, .ex-card:focus-visible, .level-back-btn:focus-visible, .quiz-btn:focus-visible{
   outline:3px solid var(--teal);
   outline-offset:2px;
 }
@@ -220,8 +220,8 @@ main{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:36px;
-  height:36px;
+  min-width:38px;
+  height:38px;
   padding:0 10px;
   border-radius:10px;
   background:var(--mint);
@@ -240,6 +240,9 @@ main{
 }
 .section-body.no-ex{
   grid-template-columns:minmax(260px, 460px);
+}
+.section-body.no-vid{
+  grid-template-columns:1fr;
 }
 @media (max-width:740px){
   .section-body, .section-body.no-ex{
@@ -293,10 +296,43 @@ main{
   background:var(--mint);
 }
 
-/* Oefenkaarten */
+/* Oefeningen kolom (niveaus + oefentegels) */
+.ex-area{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.level-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--mint);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+}
+.level-back-btn{
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:6px 12px;
+  font:inherit;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.level-back-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
 .ex-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   gap:10px;
 }
 .ex-card{
@@ -307,23 +343,102 @@ main{
   text-align:center;
   color:var(--blue);
   text-decoration:none;
+  font:inherit;
   font-weight:800;
   font-size:16px;
+  cursor:pointer;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  min-height:110px;
+  gap:6px;
+  min-height:96px;
   transition:border-color .12s ease, transform .12s ease;
 }
 .ex-card:hover{
   border-color:var(--teal);
   transform:translateY(-2px);
 }
-.ex-icon{
+.star-level{
   font-size:28px;
-  line-height:1;
+  line-height:1.1;
+  letter-spacing:3px;
+}
+.ex-num{
+  font-size:24px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:.5px;
+}
+
+/* Ingebouwde oefening-weergave */
+.quiz-panel{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.quiz-panel-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:10px 14px;
+  background:var(--mint);
+  border-bottom:2px solid var(--line);
+  font-weight:800;
+  color:var(--blue);
+  font-size:18px;
+}
+.quiz-panel-title{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.quiz-panel-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.quiz-btn{
+  background:var(--card);
+  color:var(--blue);
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:6px 12px;
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.quiz-btn:hover{
+  border-color:var(--teal);
+  background:var(--mint);
+}
+.quiz-btn.close-btn{
+  background:var(--blue);
+  color:#FFFFFF;
+  border-color:var(--blue);
+}
+.quiz-btn.close-btn:hover{
+  opacity:.92;
+  background:var(--blue);
+}
+.quiz-frame{
+  width:100%;
+  height:580px;
+  border:0;
+  display:block;
+}
+@media (max-width:650px){
+  .quiz-frame{
+    height:480px;
+  }
 }
 </style>
 </head>
@@ -357,7 +472,7 @@ main{
     </h1>
   </div>
 
-  <!-- Keuze uit de 4 onderwerpen van SZ1 -->
+  <!-- Keuze uit de onderwerpen van SZ1 -->
   <div class="topic-grid" id="topic-tabs" role="tablist" aria-label="Kies een onderwerp"></div>
 
   <!-- Inhoud van het gekozen onderwerp -->
@@ -371,12 +486,25 @@ const SZ1_DATA = [
     shortLabel: "Dagen van de week",
     title: "De dagen van de week",
     icon: "📅",
-    videos: [
-      { title: "de dagen", youtubeId: "UW-yDdFnWyE" }
-    ],
-    exercises: [
-      { icon: "🧩", label: "Oefening 1 – Dagen van de week", url: "https://wordwall.net/resource/83465341" },
-      { icon: "🧩", label: "Oefening 2 – Dagen van de week", url: "https://wordwall.net/resource/82597860" }
+    sections: [
+      {
+        badge: "📅",
+        title: "De dagen van de week",
+        videos: [
+          { title: "De dagen", youtubeId: "UW-yDdFnWyE" },
+          { title: "Dagen van de week", youtubeId: "wiadBFfrIOI" }
+        ],
+        exercises: [
+          {
+            url: "https://wordwall.net/resource/83465341",
+            embedUrl: "https://wordwall.net/nl/embed/1da40c1258594e15b3b17078ebaa3eb0?themeId=1&templateId=2&fontStackId=15"
+          },
+          {
+            url: "https://wordwall.net/resource/82597860",
+            embedUrl: "https://wordwall.net/nl/embed/2685e60736704f4db25458e3a73d3ff7?themeId=1&templateId=50&fontStackId=12"
+          }
+        ]
+      }
     ]
   },
   {
@@ -384,11 +512,20 @@ const SZ1_DATA = [
     shortLabel: "Cijfers tot 100",
     title: "De cijfers (tot 100)",
     icon: "🔢",
-    videos: [
-      { title: "Getallen tot 100", youtubeId: "uJvfkjrVgMg" }
-    ],
-    exercises: [
-      { icon: "🎯", label: "Oefening – Getallen tot 100", url: "https://wordwall.net/resource/110532110" }
+    sections: [
+      {
+        badge: "🔢",
+        title: "De cijfers (tot 100)",
+        videos: [
+          { title: "Getallen tot 100", youtubeId: "uJvfkjrVgMg" }
+        ],
+        exercises: [
+          {
+            url: "https://wordwall.net/resource/110532110",
+            embedUrl: "https://wordwall.net/nl/embed/1d50ebe27cd34cb099ea02e51b42403b?themeId=1&templateId=46&fontStackId=0"
+          }
+        ]
+      }
     ]
   },
   {
@@ -396,24 +533,150 @@ const SZ1_DATA = [
     shortLabel: "Maanden van het jaar",
     title: "De maanden van het jaar",
     icon: "🗓️",
-    videos: [
-      { title: "Maandenlied", youtubeId: "BkThwrcR4BU" }
-    ],
-    exercises: []
+    sections: [
+      {
+        badge: "🗓️",
+        title: "De maanden van het jaar",
+        videos: [
+          { title: "Maandenlied", youtubeId: "BkThwrcR4BU" }
+        ],
+        exercises: [
+          {
+            url: "https://wordwall.net/nl/resource/119513450/cbe-bow-maanden-van-het-jaar-luister-naar-de-maand-kies-het",
+            embedUrl: "https://wordwall.net/nl/embed/115267e5970941fca5c436d3987e9cca?themeId=1&templateId=5&fontStackId=0"
+          },
+          {
+            url: "https://wordwall.net/nl/resource/110532092/de-dag-de-maand",
+            embedUrl: "https://wordwall.net/nl/embed/473b839fb1f14e439e76f54ca04f4f6e?themeId=1&templateId=2&fontStackId=0"
+          }
+        ]
+      }
+    ]
   },
   {
     id: "datum",
     shortLabel: "De datum",
     title: "De datum",
     icon: "✍️",
-    videos: [
-      { title: "Ligo: hoe schrijf je de datum (basis) (ARAASAC)", youtubeId: "LA04SntFqG4" }
-    ],
-    exercises: []
+    sections: [
+      {
+        badge: "✍️",
+        title: "De datum",
+        videos: [
+          { title: "Ligo: hoe schrijf je de datum (basis) (ARAASAC)", youtubeId: "LA04SntFqG4" }
+        ],
+        exercises: []
+      }
+    ]
+  },
+  {
+    id: "tijd",
+    shortLabel: "De tijd",
+    title: "De tijd",
+    icon: "🕒",
+    sections: [
+      {
+        badge: "🌅",
+        title: "De dagdelen",
+        videos: [
+          { title: "De dagdelen", youtubeId: "29UrSwEifrE" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "🕧",
+        title: "Halve uren",
+        videos: [
+          { title: "Halve uren", youtubeId: "0hXvLPesZFs" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "🧩",
+        title: "Oefeningen",
+        useLevels: true,
+        videos: [],
+        exercises: [
+          {
+            level: 1,
+            url: "https://wordwall.net/nl/resource/100881864/de-klok-het-uur?searchQuery=de+klok",
+            embedUrl: "https://wordwall.net/nl/embed/e36e27ca8b044375a9369551a752d64e?themeId=1&templateId=5&fontStackId=0"
+          },
+          {
+            level: 2,
+            url: "https://wordwall.net/nl/resource/59323074/de-klok-3?searchQuery=de+klok",
+            embedUrl: "https://wordwall.net/nl/embed/089f642c9ed949d59a88235044468926?themeId=1&templateId=5&fontStackId=15"
+          },
+          {
+            level: 2,
+            url: "https://wordwall.net/nl/resource/32433317/nta/cbe-bow-nta-sz1-momenten-van-de-dag?searchQuery=de+klok",
+            embedUrl: "https://wordwall.net/nl/embed/af9c20e16ddf4bb28d74a8d4d00a7208?themeId=1&templateId=2&fontStackId=0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "portefeuille",
+    shortLabel: "In je portefeuille",
+    title: "In je portefeuille",
+    icon: "👛",
+    sections: [
+      {
+        badge: "👛",
+        title: "In je portefeuille",
+        videos: [
+          { title: "In je portefeuille", youtubeId: "8DmqRe5N0-A" }
+        ],
+        exercises: []
+      }
+    ]
+  },
+  {
+    id: "formulier",
+    shortLabel: "Het formulier",
+    title: "Het formulier",
+    icon: "📝",
+    sections: [
+      {
+        badge: "👤",
+        title: "Namen",
+        videos: [
+          { title: "Namen", youtubeId: "gMrxRxVd1EY" }
+        ],
+        exercises: []
+      },
+      {
+        badge: "🏠",
+        title: "Adres",
+        videos: [
+          { title: "Adres", youtubeId: "LitO69g1xyU" }
+        ],
+        exercises: [
+          {
+            url: "https://wordwall.net/nl/resource/120710776/sz-1-visuele-discriminatie-woordbeelden-personalia-formulier",
+            embedUrl: "https://wordwall.net/nl/embed/bdd0921766e94f23a4c0e25e79abfe50?themeId=1&templateId=5&fontStackId=0"
+          }
+        ]
+      }
+    ]
   }
 ];
 
+const LEVEL_NAMES = {
+  1: "Niveau 1 (makkelijk)",
+  2: "Niveau 2 (gemiddeld)",
+  3: "Niveau 3 (moeilijk)"
+};
+
 let activeId = "dagen";
+let selectedLevels = {};
+let openQuizzes = {};
+
+function renderStars(level){
+  const count = Math.max(1, Math.min(3, level || 1));
+  return "⭐".repeat(count);
+}
 
 function renderTabs(){
   const tabsEl = document.getElementById("topic-tabs");
@@ -458,42 +721,161 @@ function renderVideo(v){
   `;
 }
 
-function renderExercise(ex){
+function canEmbedInline(ex){
+  if(ex.embedUrl) return true;
+  if(!ex.url) return false;
+  return ex.url.includes("bookwidgets.com") || ex.url.includes("/embed/");
+}
+
+function getEmbedUrl(ex){
+  return ex.embedUrl || ex.url;
+}
+
+function renderExerciseTile(ex, secIdx, idx, level){
+  const num = idx + 1;
+  const levelPrefix = level ? LEVEL_NAMES[level] : "";
+  const ariaLabel = levelPrefix ? `${levelPrefix} – OEF ${num}` : `OEF ${num}`;
+  const innerHtml = `<span class="ex-num">OEF ${num}</span>`;
+
+  if(canEmbedInline(ex)){
+    return `<button type="button" class="ex-card" aria-label="${ariaLabel}" title="${ariaLabel}" onclick="openQuiz(${secIdx}, ${idx}, ${level})">${innerHtml}</button>`;
+  }
   return `
-    <a class="ex-card" href="${ex.url}" target="_blank" rel="noopener">
-      <span class="ex-icon" aria-hidden="true">${ex.icon}</span>
-      <span>${ex.label}</span>
+    <a class="ex-card" href="${ex.url}" target="_blank" rel="noopener" aria-label="${ariaLabel}" title="${ariaLabel}">
+      ${innerHtml}
     </a>
+  `;
+}
+
+function renderRightArea(sec, secIdx){
+  if(!sec.exercises.length) return "";
+
+  if(!sec.useLevels){
+    return `
+      <div class="ex-grid">
+        ${sec.exercises.map((ex, idx) => renderExerciseTile(ex, secIdx, idx, null)).join("")}
+      </div>
+    `;
+  }
+
+  const chosenLevel = selectedLevels[secIdx];
+  if(!chosenLevel){
+    const levels = [1, 2, 3].filter(lvl => sec.exercises.some(ex => (ex.level || 1) === lvl));
+    return `
+      <div class="ex-grid">
+        ${levels.map(lvl => `
+          <button type="button"
+                  class="ex-card"
+                  aria-label="${LEVEL_NAMES[lvl]}"
+                  title="${LEVEL_NAMES[lvl]}"
+                  onclick="selectLevel(${secIdx}, ${lvl})">
+            <span class="star-level" aria-hidden="true">${renderStars(lvl)}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  const levelExercises = sec.exercises.filter(ex => (ex.level || 1) === chosenLevel);
+  return `
+    <div class="ex-area">
+      <div class="level-header">
+        <span class="star-level" style="font-size:22px" aria-hidden="true">${renderStars(chosenLevel)}</span>
+        <button type="button" class="level-back-btn" onclick="clearLevel(${secIdx})">⬅️ Sterren</button>
+      </div>
+      <div class="ex-grid">
+        ${levelExercises.map((ex, idx) => renderExerciseTile(ex, secIdx, idx, chosenLevel)).join("")}
+      </div>
+    </div>
   `;
 }
 
 function renderContent(){
   const topic = SZ1_DATA.find(t => t.id === activeId);
   const contentEl = document.getElementById("topic-content");
-  const hasEx = topic.exercises.length > 0;
+
+  const sectionsHtml = topic.sections.map((sec, secIdx) => {
+    const activeQuizInfo = openQuizzes[secIdx];
+    let activeQuiz = null;
+    if(activeQuizInfo){
+      if(activeQuizInfo.level){
+        const levelExercises = sec.exercises.filter(ex => (ex.level || 1) === activeQuizInfo.level);
+        activeQuiz = levelExercises[activeQuizInfo.idx] || null;
+      } else {
+        activeQuiz = sec.exercises[activeQuizInfo.idx] || null;
+      }
+    }
+
+    const hasVid = sec.videos.length > 0;
+    const hasEx = sec.exercises.length > 0;
+    const bodyClass = !hasEx ? "no-ex" : (!hasVid ? "no-vid" : "");
+
+    return `
+      <section class="section-block" id="sec-${secIdx}">
+        <h3 class="section-head">
+          <span class="letter-badge">${sec.badge}</span>
+          <span>${sec.title}</span>
+        </h3>
+        ${activeQuiz ? `
+          <div class="quiz-panel">
+            <div class="quiz-panel-bar">
+              <div class="quiz-panel-title">
+                ${activeQuizInfo.level ? `<span class="star-level" style="font-size:22px">${renderStars(activeQuizInfo.level)}</span>` : ""}
+                <span>OEF ${activeQuizInfo.idx + 1}</span>
+              </div>
+              <div class="quiz-panel-actions">
+                <a class="quiz-btn" href="${activeQuiz.url}" target="_blank" rel="noopener">↗️ Nieuw tabblad</a>
+                <button type="button" class="quiz-btn close-btn" onclick="closeQuiz(${secIdx})">⬅️ Terug</button>
+              </div>
+            </div>
+            <iframe class="quiz-frame" src="${getEmbedUrl(activeQuiz)}" title="OEF ${activeQuizInfo.idx + 1}" allow="microphone; autoplay; fullscreen"></iframe>
+          </div>
+        ` : `
+          <div class="section-body ${bodyClass}">
+            ${hasVid ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
+            ${renderRightArea(sec, secIdx)}
+          </div>
+        `}
+      </section>
+    `;
+  }).join("");
 
   contentEl.innerHTML = `
     <div class="topic-banner">
       <h2>${topic.title}</h2>
       <div class="banner-icon" aria-hidden="true">${topic.icon}</div>
     </div>
-
-    <section class="section-block">
-      <h3 class="section-head">
-        <span class="letter-badge">${topic.icon}</span>
-        <span>${topic.title}</span>
-      </h3>
-      <div class="section-body ${hasEx ? "" : "no-ex"}">
-        <div class="vid-stack">${topic.videos.map(renderVideo).join("")}</div>
-        ${hasEx ? `<div class="ex-grid">${topic.exercises.map(renderExercise).join("")}</div>` : ""}
-      </div>
-    </section>
+    ${sectionsHtml}
   `;
 }
 
 function selectTopic(id){
   activeId = id;
+  selectedLevels = {};
+  openQuizzes = {};
   renderTabs();
+  renderContent();
+}
+
+function selectLevel(secIdx, level){
+  selectedLevels[secIdx] = level;
+  delete openQuizzes[secIdx];
+  renderContent();
+}
+
+function clearLevel(secIdx){
+  delete selectedLevels[secIdx];
+  delete openQuizzes[secIdx];
+  renderContent();
+}
+
+function openQuiz(secIdx, idx, level){
+  openQuizzes[secIdx] = { idx, level };
+  renderContent();
+}
+
+function closeQuiz(secIdx){
+  delete openQuizzes[secIdx];
   renderContent();
 }
 
