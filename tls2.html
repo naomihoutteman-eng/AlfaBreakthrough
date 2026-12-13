@@ -165,7 +165,7 @@ main{
   background:var(--mint);
   box-shadow:0 3px 10px rgba(16,98,127,.15);
 }
-.word-tile:focus-visible, .ex-card:focus-visible, .level-back-btn:focus-visible{
+.word-tile:focus-visible, .ex-card:focus-visible, .level-back-btn:focus-visible, .quiz-btn:focus-visible{
   outline:3px solid var(--teal);
   outline-offset:2px;
 }
@@ -256,6 +256,9 @@ main{
   grid-template-columns:minmax(260px, 380px) 1fr;
   gap:16px;
   align-items:start;
+}
+.section-body.no-vid{
+  grid-template-columns:1fr;
 }
 @media (max-width:740px){
   .section-body{
@@ -740,8 +743,9 @@ const TLS2_DATA = [
           { title: "u van bus", youtubeId: "foCEBgSIJnI" }
         ],
         exercises: [
-          { level: 1, comingSoon: true },
-          { level: 2, comingSoon: true }
+          { level: 1, url: "https://wordwall.net/nl/embed/b6708327c8be4b91bebbfb8425fd4602?themeId=1&templateId=5&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/b6708327c8be4b91bebbfb8425fd4602?themeId=1&templateId=5&fontStackId=0" },
+          { level: 1, url: "https://wordwall.net/nl/embed/f6800b0fbb50471990edf8908934a8c6?themeId=1&templateId=3&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/f6800b0fbb50471990edf8908934a8c6?themeId=1&templateId=3&fontStackId=0" },
+          { level: 2, url: "https://wordwall.net/nl/embed/616614b978ed4c94946264b0182e7675?themeId=50&templateId=2&fontStackId=12", embedUrl: "https://wordwall.net/nl/embed/616614b978ed4c94946264b0182e7675?themeId=50&templateId=2&fontStackId=12" }
         ]
       },
       {
@@ -751,8 +755,8 @@ const TLS2_DATA = [
           { title: "b van bus", youtubeId: "cKhGMhmpd6Q" }
         ],
         exercises: [
-          { level: 1, comingSoon: true },
-          { level: 2, comingSoon: true }
+          { level: 1, url: "https://wordwall.net/nl/embed/7970eaa07db14b939e5f665dfccac43a?themeId=22&templateId=45&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/7970eaa07db14b939e5f665dfccac43a?themeId=22&templateId=45&fontStackId=0" },
+          { level: 2, url: "https://wordwall.net/nl/embed/55c5fef611094296a1fe3856d2013c6d?themeId=1&templateId=3&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/55c5fef611094296a1fe3856d2013c6d?themeId=1&templateId=3&fontStackId=0" }
         ]
       },
       {
@@ -762,9 +766,17 @@ const TLS2_DATA = [
           { title: "BUS | Kernwoord 10 | Zwart-op-Wit | Lezen", youtubeId: "bLQwH88uwHE" }
         ],
         exercises: [
-          { level: 1, comingSoon: true },
-          { level: 2, comingSoon: true }
+          { level: 1, url: "https://wordwall.net/nl/embed/ac9e19999bb8497ebffe2e463e2fff1a?themeId=1&templateId=3&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/ac9e19999bb8497ebffe2e463e2fff1a?themeId=1&templateId=3&fontStackId=0" },
+          { level: 1, url: "https://wordwall.net/nl/embed/fce6c4102f375dfedf1e6397a83318e5?themeId=62&templateId=5&fontStackId=15", embedUrl: "https://wordwall.net/nl/embed/fce6c4102f375dfedf1e6397a83318e5?themeId=62&templateId=5&fontStackId=15" }
         ]
+      },
+      {
+        badge: "📖",
+        title: "Lees",
+        videos: [
+          { title: "Lees", driveId: "1VCBmos6GjcT41SFwb3xvYP_0F7bPaE8O" }
+        ],
+        exercises: []
       }
     ]
   },
@@ -781,8 +793,34 @@ const TLS2_DATA = [
           { title: "hij", youtubeId: "T1mZ8VN8HfE" }
         ],
         exercises: [
-          { level: 1, comingSoon: true },
-          { level: 2, comingSoon: true }
+          { level: 2, url: "https://wordwall.net/nl/embed/12d0b44f2f8540738abf719a5a551e3c?themeId=52&templateId=3&fontStackId=12", embedUrl: "https://wordwall.net/nl/embed/12d0b44f2f8540738abf719a5a551e3c?themeId=52&templateId=3&fontStackId=12" },
+          { level: 2, url: "https://wordwall.net/nl/embed/cea46ac74963423d824622dce17bd8f4?themeId=1&templateId=2&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/cea46ac74963423d824622dce17bd8f4?themeId=1&templateId=2&fontStackId=0" },
+          { level: 2, url: "https://wordwall.net/nl/embed/f2f87d4eb4994f18a6e206c450a710fa?themeId=1&templateId=5&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/f2f87d4eb4994f18a6e206c450a710fa?themeId=1&templateId=5&fontStackId=0" }
+        ]
+      },
+      {
+        badge: "🧩",
+        title: "Kernwoorden 'hij / trein'",
+        videos: [],
+        exercises: [
+          { level: 1, url: "https://wordwall.net/nl/embed/bde92295e13446fab301770d6eda8ad4?themeId=1&templateId=5&fontStackId=15", embedUrl: "https://wordwall.net/nl/embed/bde92295e13446fab301770d6eda8ad4?themeId=1&templateId=5&fontStackId=15" },
+          { level: 2, url: "https://wordwall.net/nl/embed/eb7ea776a9a87b7189b1789a9f351b3a?themeId=1&templateId=3&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/eb7ea776a9a87b7189b1789a9f351b3a?themeId=1&templateId=3&fontStackId=0" },
+          { level: 2, url: "https://wordwall.net/nl/embed/8f23ae6da3ab4f7e92ebf7f76f8d952a?themeId=1&templateId=46&fontStackId=0", embedUrl: "https://wordwall.net/nl/embed/8f23ae6da3ab4f7e92ebf7f76f8d952a?themeId=1&templateId=46&fontStackId=0" },
+          { level: 3, url: "https://wordwall.net/nl/embed/7b1624d4ff1940bfb61c5d6dc2f7a053?themeId=52&templateId=10&fontStackId=12", embedUrl: "https://wordwall.net/nl/embed/7b1624d4ff1940bfb61c5d6dc2f7a053?themeId=52&templateId=10&fontStackId=12" },
+          { level: 3, url: "https://wordwall.net/nl/embed/bd9941efe7704b71bf35fc4491592a4f?themeId=52&templateId=10&fontStackId=12", embedUrl: "https://wordwall.net/nl/embed/bd9941efe7704b71bf35fc4491592a4f?themeId=52&templateId=10&fontStackId=12" }
+        ]
+      },
+      {
+        badge: "📖",
+        title: "Lees",
+        videos: [],
+        exercises: [
+          { level: 2, url: "https://drive.google.com/file/d/1EjSc62y-XJSgIFcUL05FXvNyoDcAzMhx/view", embedUrl: "https://drive.google.com/file/d/1EjSc62y-XJSgIFcUL05FXvNyoDcAzMhx/preview" },
+          { level: 2, url: "https://drive.google.com/file/d/1gqQyEI-0klgeqiHEyrWNMugfew2KlSvG/view?usp=drive_link", embedUrl: "https://drive.google.com/file/d/1gqQyEI-0klgeqiHEyrWNMugfew2KlSvG/preview" },
+          { level: 2, url: "https://drive.google.com/file/d/1lSnIi4NJw2K4it8P5hceMSGzoFdR6et6/view", embedUrl: "https://drive.google.com/file/d/1lSnIi4NJw2K4it8P5hceMSGzoFdR6et6/preview" },
+          { level: 2, url: "https://drive.google.com/file/d/1rkwQxp4AAy7DNz1sm1yCOyjF0V3LOcEf/view", embedUrl: "https://drive.google.com/file/d/1rkwQxp4AAy7DNz1sm1yCOyjF0V3LOcEf/preview" },
+          { level: 3, url: "https://drive.google.com/file/d/1wZKSszmL5s1hHhtM_vMM6qJp5gPXjFkl/view", embedUrl: "https://drive.google.com/file/d/1wZKSszmL5s1hHhtM_vMM6qJp5gPXjFkl/preview" },
+          { level: 3, url: "https://drive.google.com/file/d/1LcP0qBX0MCbBrVua2Kbsc6vlO8F2tKti/view", embedUrl: "https://drive.google.com/file/d/1LcP0qBX0MCbBrVua2Kbsc6vlO8F2tKti/preview" }
         ]
       }
     ]
@@ -968,7 +1006,7 @@ function renderContent(){
           <iframe class="quiz-frame" src="${getEmbedUrl(activeQuiz)}" title="${LEVEL_NAMES[activeQuizInfo.level]} – OEF ${activeQuizInfo.idx + 1}" allow="microphone; autoplay; fullscreen"></iframe>
         </div>
       ` : `
-        <div class="section-body">
+        <div class="section-body ${sec.videos.length ? "" : "no-vid"}">
           ${sec.videos.length ? `<div class="vid-stack">${sec.videos.map(renderVideo).join("")}</div>` : ""}
           ${renderRightArea(sec, secIdx)}
         </div>
